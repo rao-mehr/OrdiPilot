@@ -444,7 +444,7 @@
     el.innerHTML = `<b>Monatsende:</b> Honorarnote ${MONTHS[tm - 1]} ${ty} erstellen <span>›</span>`;
   }
 
-  // ---- Einrichtung (Parken → Automatik) ----
+  // ---- Einrichtung (Einrichten → Verbindungen) ----
   function guide() {
     const auto = document.querySelector('#panel-parking .v62-auto-card');
     if (!auto) return;
@@ -470,7 +470,7 @@
       <p class="help">Prüfen: drei Aktionen – Aktuelles Datum · Datum formatieren · <b>Anfügen</b> mit Dropbox-Symbol, „Neue Zeile erstellen“ an.</p>
       <p><b>2. Vier Automationen</b> – je: Kurzbefehle → <b>+</b> → Prompt einfügen.</p>
       ${T.automations.map(x => copy(x.label, x.prompt)).join('')}
-      ${state.settings.travelWork ? '' : '<p class="help">Tipp: Unter <b>Honorar → Fahrten</b> den Arbeitsplatz mit Adresse eintragen, dann steht er hier fertig im Prompt.</p>'}
+      ${state.settings.travelWork ? '' : '<p class="help">Tipp: Unter <b>Abrechnung → Monat → Fahrten</b> den Arbeitsplatz mit Adresse eintragen, dann steht er hier fertig im Prompt.</p>'}
       <p class="help">Prüfen: einzige Aktion ist „OrdiPilot … ausführen“ (keine Karten-Route), Eingabe leer. Setzt iOS den Ort nicht selbst: <b>+</b> → Auslöser <b>Ankommen</b>/<b>Verlassen</b> → Adresse einfügen → <b>Sofort ausführen</b> → Aktion „Kurzbefehl ausführen“.</p>
       <p><b>3. Ortung erlauben:</b> Einstellungen → Datenschutz → Ortungsdienste → Kurzbefehle → <b>Immer</b>.</p>
       <p><b>4. Test:</b> Bei „OrdiPilot Klinik“ einmal ▶︎ tippen – in Dropbox erscheint eine Zeile in <code>standort.txt</code> (eine einzelne „klinik“-Zeile legt keinen Einsatz an). Nach dem ersten echten Dienst steht oben „zuletzt …“.</p>

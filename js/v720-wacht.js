@@ -252,6 +252,8 @@
     return ev.items.filter(i => !i.ok).map(i => `${i.label} läuft nicht`);
   }
 
+  window.ordipilotWatch = { problems };
+
   // ---- 2. Kontoumsätze ----
   function openItems() {
     const T = window.OrdiPilotTaxCore;

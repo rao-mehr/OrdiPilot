@@ -7,9 +7,10 @@ test('V7.5.0: Kalender ist erster Tab und Startseite, Import liegt darunter, Dat
   assert.match(html, /data-tab="calendar"/);
   assert.match(html, /<section class="panel active" id="panel-calendar">/);
   assert.match(html, /id="v750Import"/);
-  assert.doesNotMatch(html, /class="tab" data-tab="dashboard"/); // V7.6: Übersicht liegt im Tab „Einsätze“
-  assert.ok(html.indexOf('data-tab="calendar"') < html.indexOf('data-tab="entries"'));
+  assert.doesNotMatch(html, /class="tab" data-tab="dashboard"/); // V7.6: Übersicht liegt unter „Abrechnung“
+  // V7.7: drei Bereiche – Heute (Kalender), Abrechnung, Einrichten
+  assert.deepEqual([...html.matchAll(/class="tab[^"]*" data-tab="(\w+)"/g)].map(m => m[1]), ['calendar', 'invoice', 'settings']);
   assert.doesNotMatch(html, /<section class="panel active" id="panel-dashboard">/);
   assert.match(read('service-worker.js'), /js\/v750-home\.js/);
-  assert.match(html, /js\/v750-home\.js\?v=764/);
+  assert.match(html, /js\/v750-home\.js\?v=770/);
 });

@@ -154,7 +154,7 @@ def main():
         snap["header_footer"] = norm_text(page.evaluate("()=>[...document.querySelectorAll('header,.footer-note')].map(e=>e.innerText).join('\\n')"))
 
         # 3) Einsatz öffnen (unbestätigt, mit erkannten Zeiten)
-        page.evaluate("()=>document.querySelector('[data-tab=entries]').click()")
+        page.evaluate("()=>switchTab('entries')")
         snap["entry_form"] = page.evaluate("""()=>{openEntry('e8');const f=document.querySelector('#entryDialog, dialog[open], .sheet.open')||document.body;
             return [...document.querySelectorAll('input,select,textarea')].filter(i=>i.id&&/^f[A-Z]/.test(i.id)).map(i=>i.id+'='+(i.type==='checkbox'?i.checked:i.value))}""")
         page.keyboard.press("Escape")

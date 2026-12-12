@@ -11,7 +11,7 @@
    - Ausführen als: **Ich**
    - Zugriff: **Jeder**
    → **Bereitstellen** → die **Web-App-URL** (endet auf `/exec`) kopieren.
-7. In OrdiPilot: **Honorar → „Versand über Gmail“** aufklappen → URL und Schlüssel eintragen → **Verbindung testen**
+7. In OrdiPilot: **Einrichten → „Versand über Gmail“** aufklappen → URL und Schlüssel eintragen → **Verbindung testen**
    → es muss „✓ Verbunden mit …@gmail.com“ erscheinen.
 
 Ab dann: **„Honorarnote erstellen & senden“** → kurze Rückfrage (Empfänger, Betreff, Anhang) → **OK** → die Mail geht aus deinem Gmail raus
