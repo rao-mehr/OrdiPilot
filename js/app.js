@@ -2902,7 +2902,7 @@ function renderV67Day() {
 function v67OpenRoute() {
   const q = (state.settings.calendarEventLocation || '').trim();
   if (!q) {
-    alert('Unter Mehr → Apple Kalender ist noch keine Ordinationsadresse hinterlegt.');
+    alert('Unter Einrichten → Apple Kalender ist noch keine Ordinationsadresse hinterlegt.');
     return;
   }
   window.location.href = `https://maps.apple.com/?daddr=${encodeURIComponent(q)}&dirflg=d`;
