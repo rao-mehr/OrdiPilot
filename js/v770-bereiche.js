@@ -1,7 +1,7 @@
-/* OrdiPilot V7.7.0 – Drei Bereiche: Heute · Abrechnung · Einrichten.
+/* OrdiPilot V7.7.1 – Drei Bereiche: Heute · Abrechnung · Einrichten.
    Nur Oberfläche: Daten, Sync und Berechnungen bleiben unverändert.
-   - Heute: offene Aufgaben über dem Kalender.
-   - Abrechnung: Umschalter Monat · Einsätze · Parken · Übersicht.
+   - Heute: offene Aufgaben, nächster Einsatz, Kalender, laufender Monat und Jahr.
+   - Abrechnung: Umschalter Monat · Einsätze · Parken.
    - Einrichten: alle Verbindungen an einem Ort (vorhandene Elemente werden nur verschoben). */
 (function () {
   'use strict';
@@ -12,7 +12,6 @@
     ['invoice', 'Monat'],
     ['entries', 'Einsätze'],
     ['parking', 'Parken'],
-    ['dashboard', 'Übersicht'],
   ];
   const stored = key => {
     try {
@@ -285,7 +284,7 @@
     const st = document.createElement('style');
     st.id = 'v770-style';
     st.textContent = `.tabs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))}
-.v770-seg{margin:0 0 12px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.v770-seg{margin:0 0 12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 .v770-seg button{min-width:0;padding-left:2px;padding-right:2px;min-height:44px}
 .v770-box{margin:0 0 12px;padding:4px 14px;border-radius:18px;background:var(--card,#fff);border:1px solid rgba(0,0,0,.06)}
 .v770-head{padding:10px 0 2px;font-size:13px;font-weight:700;color:#55555a}
@@ -301,7 +300,9 @@
 .v770-missing{color:#b45309!important;font-weight:700}
 .v770-check{min-height:48px}
 .v770-hint{width:100%;min-height:44px;margin-top:8px;border:0;background:none;color:#0a5cc2;font-weight:700}
-.v770-tech{margin-top:10px}`;
+.v770-tech{margin-top:10px}
+#v61NextShift.is-empty,#v61NextShift.state-overdue{display:none}
+.v770-overview{margin-top:16px}`;
     document.head.appendChild(st);
   }
 

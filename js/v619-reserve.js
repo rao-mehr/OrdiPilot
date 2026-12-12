@@ -90,7 +90,7 @@
 
   // Hinweis in der Übersicht vor dem Vorauszahlungstermin
   function banner() {
-    const host = document.getElementById('panel-dashboard');
+    const host = document.getElementById('panel-calendar');
     if (!host) return;
     let el = document.getElementById('v619Due');
     const due = state.settings.estPrepayments ? R.dueSoon(todayISO(), state.settings.estDone) : null;
@@ -102,8 +102,9 @@
       el = document.createElement('div');
       el.id = 'v619Due';
       el.className = 'v619-due no-print';
-      const head = host.querySelector('.v6-page-head');
-      (head || host.firstChild).insertAdjacentElement('afterend', el);
+      const today = document.getElementById('v770Today');
+      if (today) today.after(el);
+      else host.prepend(el);
     }
     const when =
       due.inDays > 1

@@ -700,7 +700,10 @@ def main():
         check("Antippen öffnet den Bestätigen-Dialog", page.inner_text("#entryModalTitle") == "Einsatz bestätigen")
         page.keyboard.press("Escape")
         page.click(".tab[data-tab=invoice]")
-        for view in ["entries", "parking", "dashboard", "invoice"]:
+        page.evaluate("()=>switchTab('calendar')")
+        check("Übersicht ist Teil von Heute (kein eigener Reiter)", page.is_visible("#panel-calendar #v67CloseCard") and page.is_visible("#panel-calendar .v6-hero") and page.locator('[data-v770-view="dashboard"]').count() == 0)
+        page.evaluate("()=>switchTab('invoice')")
+        for view in ["entries", "parking", "invoice"]:
             page.click(f".panel.active [data-v770-view={view}]")
             check(f"Abrechnung → {view}", page.is_visible(f"#panel-{view}") and page.get_attribute(".tab.active", "data-tab") == "invoice")
         page.click(".tab[data-tab=settings]")
