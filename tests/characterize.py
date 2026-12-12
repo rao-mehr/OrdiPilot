@@ -146,7 +146,7 @@ def main():
               for(const d of p.querySelectorAll('details'))d.open=true;
               return {text:p.innerText, ids:[...p.querySelectorAll('[id]')].map(e=>e.id).filter(i=>!/^(chart|tmp)/.test(i)).sort(),
                       buttons:[...p.querySelectorAll('button')].filter(b=>b.offsetParent).map(b=>b.textContent.trim()).filter(Boolean)}}""", tab)
-        for tab in ["dashboard", "entries", "parking", "invoice", "settings"]:
+        for tab in ["calendar", "entries", "parking", "invoice", "settings"]:
             v = view(tab)
             # Details öffnen verändert den Text – nach dem Öffnen erneut lesen
             v["text"] = norm_text(page.evaluate("(tab)=>document.getElementById('panel-'+tab).innerText", tab))

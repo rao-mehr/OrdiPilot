@@ -401,7 +401,7 @@
 
   // ---- 3. Monatsende ----
   function monthEndBanner() {
-    const host = document.getElementById('panel-dashboard');
+    const host = document.getElementById('panel-calendar');
     if (!host) return;
     let el = document.getElementById('v616MonthEnd');
     const t = todayISO(),
@@ -430,8 +430,9 @@
       el.id = 'v616MonthEnd';
       el.type = 'button';
       el.className = 'v616-monthend';
-      const head = host.querySelector('.v6-page-head');
-      (head || host.firstChild).insertAdjacentElement('afterend', el);
+      const today = document.getElementById('v770Today');
+      if (today) today.after(el);
+      else host.prepend(el);
       el.onclick = () => {
         document.querySelector('[data-tab=invoice]')?.click();
         try {

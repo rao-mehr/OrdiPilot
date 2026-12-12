@@ -188,7 +188,7 @@ function switchTab(name) {
   if (name === 'invoice') renderInvoice();
   if (name === 'entries') renderEntries();
   if (name === 'parking') renderParking();
-  if (name === 'dashboard') {
+  if (name === 'calendar') {
     renderOverviewV6();
     setTimeout(renderCharts, 30);
   }
@@ -429,7 +429,7 @@ function renderCharts() {
   drawBarChart(weekdayChart, wd, wdLabels, v => String(Math.round(v)));
 }
 window.addEventListener('resize', () => {
-  if (document.getElementById('panel-dashboard').classList.contains('active')) renderCharts();
+  if (document.getElementById('panel-calendar').classList.contains('active')) renderCharts();
 });
 function filteredEntries() {
   const y = entryYear.value,
@@ -2258,7 +2258,7 @@ function renderDashboard() {
   });
   renderOverviewV6();
   renderCharts();
-  renderV67Dashboard(); // Kalender-Übersicht (früher als V6.7-Erweiterung angehängt)
+  renderV67Close();
 }
 function renderOverviewV6() {
   const now = new Date(),
@@ -2301,64 +2301,8 @@ function renderOverviewV6() {
   if (window.v6YearHours) v6YearHours.textContent = dec(yh, 1) + ' h';
   if (window.v6YearReserve) v6YearReserve.textContent = euro(yr);
   if (window.v6YearAfter) v6YearAfter.textContent = euro(yg - yr - yp);
-  if (window.v6OverviewEntries) {
-    const today = todayISO(),
-      sorted = [...state.entries].sort((a, b) => a.date.localeCompare(b.date)),
-      future = sorted.filter(e => e.date >= today).slice(0, 4),
-      past = sorted
-        .filter(e => e.date < today)
-        .slice(-2)
-        .reverse(),
-      show = (future.length ? future : past).slice(0, 3);
-    v6OverviewEntries.innerHTML = show.length
-      ? show
-          .map(e => {
-            const h = entryHours(e),
-              g = isEarnedEntry(e) ? gross(e) : null,
-              park = entryParkingTotal(e.id),
-              st = entryStatus(e),
-              time = isEarnedEntry(e) ? entryActualTime(e) : entryPlannedTime(e),
-              amount = g !== null ? euro(g) : st === 'today' ? 'heute' : st === 'planned' ? 'geplant' : 'offen';
-            return `<button class="v6-list-row" type="button" data-v6-entry="${e.id}" style="width:100%;border-left:0;border-right:0;border-bottom:0;background:#fff;text-align:left;color:inherit"><div class="v6-row-main"><div class="v6-row-title">${dateAT(e.date)}</div><div class="v6-row-sub">${time}${isEarnedEntry(e) && h !== null ? ` · ${dec(h, 1)} h` : ''}${park ? ` · Parken ${euro(park)}` : ''}</div></div><div class="v6-row-right"><div class="v6-row-amount">${amount}</div><span class="v6-chevron">›</span></div></button>`;
-          })
-          .join('')
-      : '<div class="v6-open-empty">Noch keine Einsätze vorhanden.</div>';
-    v6OverviewEntries.querySelectorAll('[data-v6-entry]').forEach(
-      b =>
-        (b.onclick = () => {
-          const e = state.entries.find(x => x.id === b.dataset.v6Entry);
-          openEntry(e.id, e.planningOnly && e.date <= todayISO() ? 'confirm' : null);
-        })
-    );
-  }
-  if (window.v6OpenItems) {
-    const openEntries = state.entries.filter(e => entryStatus(e) === 'open' || entryStatus(e) === 'today'),
-      unassigned = state.parkingRecords.filter(p => !p.excluded && !p.entryId),
-      items = [];
-    if (openEntries.length)
-      items.push(
-        `<button type="button" class="v6-list-row v6-action-row" data-open-dashboard="entries"><div class="v6-row-main"><div class="v6-row-title">${openEntries.length} ${openEntries.length === 1 ? 'Einsatz' : 'Einsätze'} mit ausständiger Bestätigung</div><div class="v6-row-sub">Antippen und tatsächliche Zeit bestätigen</div></div><div class="v6-row-right"><span class="badge warn">offen</span><span class="v6-chevron">›</span></div></button>`
-      );
-    if (unassigned.length)
-      items.push(
-        `<button type="button" class="v6-list-row v6-action-row" data-open-dashboard="parking"><div class="v6-row-main"><div class="v6-row-title">${unassigned.length} ${unassigned.length === 1 ? 'Parkvorgang' : 'Parkvorgänge'} ohne sichere Zuordnung</div><div class="v6-row-sub">Noch nicht von deinen Finanzzahlen abgezogen</div></div><div class="v6-row-right"><span class="badge missing">prüfen</span><span class="v6-chevron">›</span></div></button>`
-      );
-    v6OpenItems.innerHTML = items.length ? items.join('') : '<div class="v6-open-empty">Aktuell nichts offen.</div>';
-    v6OpenItems
-      .querySelectorAll('[data-open-dashboard="entries"]')
-      .forEach(b => (b.onclick = () => switchTab('entries')));
-    v6OpenItems.querySelectorAll('[data-open-dashboard="parking"]').forEach(
-      b =>
-        (b.onclick = () => {
-          parkingFocusUnassigned = true;
-          switchTab('parking');
-          setTimeout(focusFirstUnassignedParking, 120);
-        })
-    );
-    if (window.v6OpenSection) v6OpenSection.style.display = items.length ? 'block' : 'none';
-  }
   renderNextShiftV61();
-  renderV67Dashboard(); // Kalender-Übersicht (früher als V6.7-Erweiterung angehängt)
+  renderV67Close();
 }
 function renderNextShiftV61() {
   if (!window.v61NextShift) return;
@@ -2694,7 +2638,6 @@ quickPdf.onclick = () => {
 };
 
 addParking.onclick = () => openParking();
-if (window.v6ShowEntries) v6ShowEntries.onclick = () => switchTab('entries');
 entryCalPrev.onclick = () => {
   entryPlannerCursor = new Date(entryPlannerCursor.getFullYear(), entryPlannerCursor.getMonth() - 1, 1);
   renderEntryPlannerCalendar();
@@ -2731,9 +2674,6 @@ function v67ISO(d) {
   const z = n => String(n).padStart(2, '0');
   return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}`;
 }
-function v67DayShort(iso) {
-  return new Intl.DateTimeFormat('de-AT', { weekday: 'short' }).format(v67DateFromISO(iso)).replace('.', '');
-}
 function v67StatusLabel(e) {
   const s = entryStatus(e);
   return s === 'done' ? 'erledigt' : s === 'today' ? 'heute' : s === 'open' ? 'bestätigen' : 'geplant';
@@ -2741,33 +2681,6 @@ function v67StatusLabel(e) {
 function v67StatusClass(e) {
   const s = entryStatus(e);
   return s === 'done' ? 'done' : s === 'open' || s === 'today' ? 'open' : 'planned';
-}
-function renderV67Week() {
-  const root = document.getElementById('v67WeekStrip');
-  if (!root) return;
-  const base = v67DateFromISO(todayISO());
-  let html = '';
-  for (let i = 0; i < 7; i++) {
-    const d = new Date(base);
-    d.setDate(base.getDate() + i);
-    const iso = v67ISO(d),
-      es = entriesOnDate(iso),
-      today = i === 0,
-      hasDone = es.some(e => entryStatus(e) === 'done'),
-      hasOpen = es.some(e => ['open', 'today'].includes(entryStatus(e))),
-      cls = [
-        'v67-week-day',
-        today ? 'today' : '',
-        es.length ? 'has-entry' : '',
-        hasDone ? 'has-done' : '',
-        hasOpen ? 'has-open' : '',
-      ]
-        .filter(Boolean)
-        .join(' ');
-    html += `<button type="button" class="${cls}" data-v67-week="${iso}"><span>${i === 0 ? 'Heute' : v67DayShort(iso)}</span><strong>${d.getDate()}</strong>${es.length ? '<i class="v67-week-dot"></i>' : ''}</button>`;
-  }
-  root.innerHTML = html;
-  root.querySelectorAll('[data-v67-week]').forEach(b => (b.onclick = () => openV67Calendar(b.dataset.v67Week)));
 }
 function renderV67Close() {
   const status = document.getElementById('v67CloseStatus'),
@@ -2784,10 +2697,6 @@ function renderV67Close() {
     s2 = r.unassigned.length === 0,
     s3 = !!(rec && rec.createdAt);
   steps.innerHTML = `<div class="v67-close-step ${s1 ? 'ok' : 'warn'}"><span class="dot">${s1 ? '✓' : '!'}</span><strong>Einsätze</strong><small>${s1 ? `${r.done.length} bestätigt` : r.pending.length ? `${r.pending.length} offen` : 'noch keine'}</small></div><div class="v67-close-step ${s2 ? 'ok' : 'warn'}"><span class="dot">${s2 ? '✓' : '!'}</span><strong>Parken</strong><small>${s2 ? 'geklärt' : `${r.unassigned.length} offen`}</small></div><div class="v67-close-step ${rec?.signedAt ? 'ok' : s3 ? 'blue' : ''}"><span class="dot">${rec?.signedAt ? '✓' : s3 ? '•' : '3'}</span><strong>Honorarnote</strong><small>${rec?.signedAt ? 'signiert' : s3 ? 'erstellt' : 'ausständig'}</small></div>`;
-}
-function renderV67Dashboard() {
-  renderV67Week();
-  renderV67Close();
 }
 function v67SetCursor(iso) {
   const d = v67DateFromISO(iso);
@@ -2998,6 +2907,6 @@ function setupV67() {
       })
   );
   document.getElementById('v67CloseCard')?.addEventListener('click', () => switchTab('invoice'));
-  renderV67Dashboard();
+  renderV67Close();
 }
 OrdiPilotBoot.add('app:dashboard', setupV67);
