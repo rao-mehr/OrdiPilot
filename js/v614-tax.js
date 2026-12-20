@@ -1324,11 +1324,10 @@
     need(80);
     text(L, 'Belege und Details', 12, bold);
     y -= 16;
-    const hasKi = rep.expenses.some(x => x.source === 'ki');
     for (const l of [
       `Einnahmen_${rep.year}.csv, Leistungen_${rep.year}.csv, Parkkosten_${rep.year}.csv, Fahrten_${rep.year}.csv` +
         (rep.expenses.length ? `, Weitere_Ausgaben_${rep.year}.csv` : ''),
-      `Honorarnoten, Parkbelege, Zahlungsnachweise${hasKi ? ' und KI-Belege' : ''} als PDF in den Unterordnern dieses Steuerpakets.`,
+      'Honorarnoten, Parkbelege und Zahlungsnachweise als PDF in den Unterordnern dieses Steuerpakets.',
       'Fahrten: Wohnung – Ordination – Wohnung bzw. Arbeitsplatz – Ordination – Wohnung (tatsächliche Strecke), Kilometergeld lt. obigem Satz.',
       rep.parkingExtra
         ? 'Parkgebühren sind zusätzlich zum Kilometergeld abgezogen; ob das zulässig ist, beurteilt der Steuerberater.'
@@ -1410,26 +1409,6 @@
           }
         }
       }
-      // KI-Belege liegen einzeln unter „Finanzen & Steuern“ – nur die des Jahres kopieren
-      const kiFiles = [
-        ...new Set(rep.expenses.filter(x => x.source === 'ki' && /^\//.test(x.receipt || '')).map(x => x.receipt)),
-      ];
-      let kiCopied = 0;
-      for (const [i, src] of kiFiles.entries()) {
-        setStatus(`Kopiere KI-Belege … ${i + 1} von ${kiFiles.length}`);
-        try {
-          await dbxRpc('files/copy_v2', {
-            from_path: src,
-            to_path: `${base}/KI-Belege/${src.split('/').pop()}`,
-            autorename: true,
-            allow_ownership_transfer: false,
-          });
-          kiCopied++;
-        } catch (e) {
-          console.warn('KI-Beleg', src, e);
-        }
-      }
-      if (kiFiles.length > kiCopied) notes.push(`${kiFiles.length - kiCopied} KI-Belege nicht gefunden`);
       const readme = [
         `Steuerpaket ${rep.year} – erstellt mit OrdiPilot am ${dateAT(todayISO())}`,
         '',
@@ -1446,7 +1425,7 @@
         ...(rep.expenses.length
           ? [`Weitere_Ausgaben_${rep.year}.csv – weitere Betriebsausgaben mit betrieblichem Anteil`]
           : []),
-        `Honorarnoten/, Parkbelege/, Zahlungsnachweise/${kiCopied ? ', KI-Belege/' : ''} – Belege als PDF`,
+        'Honorarnoten/, Parkbelege/, Zahlungsnachweise/ – Belege als PDF',
         '',
         'CSV-Dateien: Semikolon-getrennt, öffnen in Excel per Doppelklick.',
         '',

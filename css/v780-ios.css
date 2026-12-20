@@ -758,3 +758,14 @@ html body .v611-invoice-recipient .state {
   grid-column: 1;
   justify-self: start;
 }
+
+/* V7.8.4 – Einrichten: Gruppen Verbindungen · Automatik · Honorarnote · Allgemein */
+html body #v770Connections .v611-settings-group-title:not(:first-child) {
+  margin-top: 24px;
+}
+html body #v770Connections .v770-check + .help:empty {
+  display: none;
+}
+html body #v770Connections .v611-settings-copy small[hidden] {
+  display: none;
+}

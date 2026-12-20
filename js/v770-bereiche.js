@@ -180,8 +180,8 @@
     const s = state.settings;
     return {
       'Dropbox-Synchronisierung': stored(AUTH_KEY) ? 'verbunden' : '',
-      'EasyPark-Automatik': 'läuft über Google-Skript',
-      'Apple Kalender · Vertretungen': 'iPhone-Kurzbefehl',
+      'EasyPark-Automatik': null,
+      'Apple Kalender · Vertretungen': null,
       'Dienstplan (Klinik)': s.planApiUrl && stored('ordipilot-plan-token') ? 'verbunden' : '',
     };
   }
@@ -194,9 +194,10 @@
       box = document.createElement('div');
       box.id = 'v770Connections';
       box.innerHTML = `<div class="v611-settings-group-title">Verbindungen</div>
-<div class="v770-rows"></div><div class="v770-moved"></div>
+<div class="v770-rows"></div>
 <button type="button" class="btn primary v770-check">Alle Verbindungen prüfen</button>
-<div class="help" id="v770CheckStatus" role="status" aria-live="polite"></div>`;
+<div class="help" id="v770CheckStatus" role="status" aria-live="polite"></div>
+<div class="v611-settings-group-title">Automatik</div><div class="v770-moved"></div>`;
       menu.prepend(box);
       box.querySelector('.v770-check').onclick = checkAll;
       // Die Menüzeilen der Verbindungen nach oben holen, die alte Gruppenüberschrift entfällt.
@@ -218,8 +219,9 @@
     Object.entries(connectionStates()).forEach(([title, text]) => {
       const small = settingsRow(title)?.querySelector('small');
       if (!small) return;
+      small.hidden = text === null;
       small.textContent = text || 'nicht eingerichtet';
-      small.classList.toggle('v770-missing', !text);
+      small.classList.toggle('v770-missing', text !== null && !text);
     });
     invoiceHint();
   }
