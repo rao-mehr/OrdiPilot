@@ -865,3 +865,17 @@ html body .tabs .tab-icon svg {
   width: 24px !important;
   height: 24px !important;
 }
+
+/* V7.8.7 – Abrechnung: Raster darf nie breiter als der Bildschirm werden (min-content-Aufblähung) */
+html body .invoice-shell {
+  grid-template-columns: minmax(0, 1fr) !important;
+  min-width: 0;
+}
+html body .invoice-shell > *,
+html body .panel > * {
+  min-width: 0;
+  max-width: 100%;
+}
+html body #panel-invoice {
+  overflow-wrap: anywhere;
+}
