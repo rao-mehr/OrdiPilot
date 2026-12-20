@@ -638,3 +638,70 @@ html body .v781-vorab input {
   box-shadow: none !important;
   accent-color: #007aff;
 }
+
+/* V7.8.2 – Heute schlank, Jahr als vierte Abrechnungs-Ansicht */
+html body #panel-dashboard .v6-hero,
+html body #panel-dashboard .v67-close-card {
+  display: none !important;
+}
+html body .v782-month {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin: 14px 0 0;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 12px;
+  background: #fff;
+  text-align: left;
+  font-size: 17px;
+  color: #000;
+}
+html body .v782-month > span:first-child {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+html body .v782-month small {
+  color: #8e8e93;
+  font-size: 13px;
+  white-space: normal;
+}
+html body .v782-month .v782-amount {
+  font-weight: 700;
+  white-space: nowrap;
+}
+html body .v782-month em {
+  font-style: normal;
+  color: #c7c7cc;
+  font-size: 22px;
+}
+html body details.v782-imp {
+  margin: 0;
+}
+html body details.v782-imp > summary {
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #fff;
+  color: #007aff;
+  font-size: 17px;
+  list-style: none;
+}
+html body details.v782-imp > summary::-webkit-details-marker {
+  display: none;
+}
+html body details.v782-imp[open] > summary {
+  margin-bottom: 8px;
+}
+html body .v750-import {
+  padding: 0 !important;
+  background: none !important;
+}
+html body #panel-year .grid6 .card.kpi:not(:has(#kpiForecast, #kpiParking, #kpiDoneCount)) {
+  display: none;
+}
+html body #panel-year .chart-card:has(#cumulativeChart, #weekdayChart) {
+  display: none;
+}

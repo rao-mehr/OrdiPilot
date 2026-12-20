@@ -115,11 +115,11 @@
     const host = $('v750Import');
     if (!host || host.dataset.ready) return;
     host.dataset.ready = '1';
-    host.innerHTML = `<div class="v750-imp-row">
+    host.innerHTML = `<details class="v782-imp"><summary>Dienstplan importieren</summary><div class="v750-imp-row">
 <button type="button" class="btn" data-v750="pdf"><b>Dienstplan (PDF)</b></button>
 <button type="button" class="btn" data-v750="last" hidden><b>Letzter Plan</b><small>erneut lesen</small></button>
 <button type="button" class="btn" data-v750="cal"><b>Kalender verbinden</b></button>
-</div><div class="help" id="v750Status" role="status" aria-live="polite"></div>`;
+</div></details><div class="help" id="v750Status" role="status" aria-live="polite"></div>`;
     window.OrdiPilotPlan?.lastName?.().then(n => {
       const b = host.querySelector('[data-v750="last"]');
       if (n && b) {
