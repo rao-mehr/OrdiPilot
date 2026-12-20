@@ -1,5 +1,5 @@
 /* ===== OrdiPilot V7.2 · Automatik-Status · Zahlungseingänge aus Kontoumsätzen =====
-   1. Das Google-Skript schreibt nach jedem KI-Lauf und nach der täglichen Prüfung
+   1. Das Google-Skript schreibt nach jedem Lauf und nach der täglichen Prüfung
       System/Import/automatik-status.json. Die App zeigt daraus, ob alle Automatiken laufen –
       und warnt, wenn sich das Skript selbst nicht mehr meldet.
    2. Kontoumsätze: Ein Umsatz-Export aus George (CSV oder JSON) im Dropbox-Ordner „Kontoumsaetze“
@@ -20,15 +20,17 @@
   function evaluateStatus(status, nowMs, firstSeen) {
     if (!status || !Array.isArray(status.components)) return { known: false, stale: false, ok: false, items: [] };
     const age = h => (nowMs - new Date(h).getTime()) / 36e5;
-    const items = status.components.map(c => {
-      const max = WATCH[c.key] || 26;
-      if (!c.last) {
-        const seen = (firstSeen || {})[c.key];
-        const pending = !seen || age(seen) <= max;
-        return { key: c.key, label: c.label || c.key, last: '', ok: pending, pending };
-      }
-      return { key: c.key, label: c.label || c.key, last: c.last, ok: age(c.last) <= max, pending: false };
-    });
+    const items = status.components
+      .filter(c => c.key !== 'ki')
+      .map(c => {
+        const max = WATCH[c.key] || 26;
+        if (!c.last) {
+          const seen = (firstSeen || {})[c.key];
+          const pending = !seen || age(seen) <= max;
+          return { key: c.key, label: c.label || c.key, last: '', ok: pending, pending };
+        }
+        return { key: c.key, label: c.label || c.key, last: c.last, ok: age(c.last) <= max, pending: false };
+      });
     const stale = !status.updatedAt || age(status.updatedAt) > STALE_HOURS;
     return { known: true, stale, ok: !stale && items.every(i => i.ok), items, updatedAt: status.updatedAt || '' };
   }
@@ -217,7 +219,7 @@
     firstSeen = JSON.parse(localStorage.getItem(STORE + '-erst') || '{}') || {};
   } catch (_) {}
   function noteFirstSeen() {
-    for (const c of (status && status.components) || []) {
+    for (const c of ((status && status.components) || []).filter(c => c.key !== 'ki')) {
       if (c.last) delete firstSeen[c.key];
       else if (!firstSeen[c.key]) firstSeen[c.key] = now();
     }
@@ -374,7 +376,7 @@
         (ev.stale
           ? `<div class="v720-row v720-warn">Das Google-Skript hat sich seit ${esc(fmt(ev.updatedAt))} nicht gemeldet.</div>`
           : '')
-      : '<div class="help">Noch keine Meldung vom Google-Skript – erscheint nach dem nächsten KI-Lauf (stündlich).</div>';
+      : '<div class="help">Noch keine Meldung vom Google-Skript – erscheint nach dem nächsten Lauf.</div>';
     const geo = state.settings.geoLastEvent;
     el.innerHTML = `<summary>Automatiken ${badge}</summary>
       <div class="v618-body">

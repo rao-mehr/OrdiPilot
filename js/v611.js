@@ -306,11 +306,11 @@
       grid = panel?.querySelector('.settings-grid');
     if (!panel || !grid || document.getElementById('v611SettingsMenu')) return;
     const meta = {
-      Abrechnung: ['money', 'Stundensatz, Rücklage und Honorarnoten-Texte', 'Abrechnung & Honorar'],
-      'Meine Rechnungsdaten': ['user', 'Absender, Bank- und Steuerdaten', 'Abrechnung & Honorar'],
-      Rechnungsempfänger: ['user', 'Empfänger speichern, hinzufügen und auswählen', 'Abrechnung & Honorar'],
-      'Honorarnote · Versand': ['send', 'Versand, Ablage und Kurzbefehl', 'Abrechnung & Honorar'],
-      'Zeitprofile für Einsätze': ['time', 'Vormittag, Nachmittag und Ganztag', 'Einsätze'],
+      Abrechnung: ['money', 'Stundensatz, Rücklage und Honorarnoten-Texte', 'Honorarnote'],
+      'Meine Rechnungsdaten': ['user', 'Absender, Bank- und Steuerdaten', 'Honorarnote'],
+      Rechnungsempfänger: ['user', 'Empfänger speichern, hinzufügen und auswählen', 'Honorarnote'],
+      'Honorarnote · Versand': ['send', 'Versand, Ablage und Kurzbefehl', 'Honorarnote'],
+      'Zeitprofile für Einsätze': ['time', 'Vormittag, Nachmittag und Ganztag', 'Allgemein'],
       'Dropbox-Synchronisierung': ['cloud', 'Daten zwischen Geräten synchronisieren', 'Verbindungen'],
       'EasyPark-Automatik': ['car', 'Parkbelege automatisch übernehmen', 'Verbindungen'],
       'Apple Kalender · Vertretungen': ['calendar', 'Kalender-Synchronisierung und Navigation', 'Verbindungen'],
@@ -329,7 +329,7 @@
           head?.querySelector('span')?.textContent.trim() ||
           card.querySelector('h3')?.textContent.trim() ||
           `Einstellung ${i + 1}`,
-        [ico, desc, group] = meta[title] || ['gear', 'Einstellungen', 'Weitere'];
+        [ico, desc, group] = meta[title] || ['gear', 'Einstellungen', 'Allgemein'];
       (grouped[group] || (grouped[group] = [])).push({ title, ico, desc, i });
       const body = card.querySelector('.settings-accordion-body');
       if (body) body.hidden = false;
@@ -914,7 +914,7 @@
       help.textContent =
         'Einsätze nach Monaten klar gegliedert – Status, Zeit, Honorar, Parken und Bemerkung auf einen Blick.';
     document.querySelectorAll('.footer-note').forEach(el => {
-      if (/Version/i.test(el.textContent)) el.textContent = 'Version 7.8.3';
+      if (/Version/i.test(el.textContent)) el.textContent = 'Version 7.8.4';
     });
     applyRecipientToLegacy(state.settings.activeRecipientId, false);
     if (window.setRecipientName) {

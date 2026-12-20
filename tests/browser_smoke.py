@@ -609,27 +609,23 @@ def main():
         check("Keine JavaScript-Fehler (Standort-Bereinigung)", not errors, "; ".join(errors)[:300])
         ctx.close()
 
-        print("14) KI-Ausgaben in der Steuer-Übersicht, Erinnerungen per Mail")
+        print("14) KI-Ausgaben sind kein Teil von OrdiPilot, Erinnerungen per Mail")
         dbx = FakeDropbox(); dbx.put(DATA, json.dumps(cloud).encode())
         dbx.put(SYSTEM + "/Import/ki-ausgaben.json", json.dumps({"version": 1, "records": [
-            {"id": "openai-ABC123", "date": "2026-09-03", "provider": "OpenAI / ChatGPT", "number": "ABC123", "gross": 23.0},
-            {"id": "anthropic-2358", "date": "2026-10-01", "provider": "Anthropic / Claude", "number": "2358", "gross": 21.6}]}).encode())
+            {"id": "openai-ABC123", "date": "2026-09-03", "provider": "OpenAI / ChatGPT", "number": "ABC123", "gross": 23.0}]}).encode())
         local = json.loads(json.dumps(cloud)); local["settings"] = dict(backup["settings"], **{k: v for k, v in local["settings"].items() if v})
+        local["expenses"] = [{"id": "ki-openai-OLD", "date": "2026-09-03", "category": "KI-Software (OpenAI/Claude)", "note": "alt", "amount": 23.0, "share": 50, "source": "ki", "updatedAt": "2026-10-01T00:00:00Z"},
+                             {"id": "x-eigene", "date": "2026-09-05", "category": "Fortbildung & Kongresse", "note": "Kurs", "amount": 100.0, "share": 100, "updatedAt": "2026-10-01T00:00:00Z"}]
         ctx, page, errors = new_page(browser, base, dbx, local)
         page.evaluate("()=>syncWithDropbox({interactive:true})")
         after = dbx.get(DATA)
-        ki = [x for x in after.get("expenses", []) if x.get("source") == "ki"]
-        check("KI-Belege als Betriebsausgaben übernommen (auch in Dropbox)", len(ki) == 2 and all(x["share"] == 50 for x in ki), str(ki)[:200])
-        check("Betriebsausgaben-Bereich automatisch eingeschaltet", after["settings"].get("expensesEnabled") is True)
-        check("Status nennt die Übernahme", "KI-Beleg" in page.evaluate("()=>document.getElementById('dropboxStatus')?.textContent||''"))
-        page.evaluate("()=>{document.querySelector('[data-tab=invoice]').click();ordipilotTax.setYear(2026);document.getElementById('v614Exp').open=true}")
-        rep = page.evaluate("()=>ordipilotTax.report()")
-        check("Steuer: 50 % von 44,60 € = 22,30 € als Ausgabe", abs(rep["totals"]["other"] - 22.3) < 0.001, str(rep["totals"]["other"]))
-        page.fill("#v710KiShare", "40"); page.dispatch_event("#v710KiShare", "change")
-        rep = page.evaluate("()=>ordipilotTax.report()")
-        check("Anteil ändern rechnet alle KI-Belege neu (40 % = 17,84 €)", abs(rep["totals"]["other"] - 17.84) < 0.001, str(rep["totals"]["other"]))
+        check("Keine KI-Belege als Betriebsausgaben (auch nicht aus der Dropbox-Datei)", not [x for x in after.get("expenses", []) if x.get("source") == "ki"], str(after.get("expenses"))[:200])
+        check("Alte KI-Belege entfernt, eigene Ausgaben bleiben", [x["id"] for x in after.get("expenses", [])] == ["x-eigene"], str(after.get("expenses"))[:200])
+        check("Entfernte KI-Belege mit Löschvermerk (kommen nicht zurück)", "ki-openai-OLD" in after.get("deletedExpenses", {}))
+        page.evaluate("()=>{document.querySelector('[data-tab=invoice]').click();ordipilotTax.setYear(2026)}")
+        check("Steuer-Ansicht zeigt keinen KI-Schalter", page.locator("#v710KiOn").count() == 0 and page.locator("#v710KiShare").count() == 0)
         page.evaluate("()=>syncWithDropbox({interactive:true})")
-        check("Zweiter Sync: keine Duplikate", len([x for x in dbx.get(DATA)["expenses"] if x.get("source") == "ki"]) == 2)
+        check("Zweiter Sync: weiterhin keine KI-Belege", not [x for x in dbx.get(DATA).get("expenses", []) if x.get("source") == "ki"])
         check("Erinnerungs-Einstellungen vorhanden (Einrichten)", page.locator("#v710Remind").count() == 1)
         page.evaluate("()=>{switchTab('settings');document.getElementById('v710Remind').open=true}")
         page.fill("#v710RemindDays", "30"); page.dispatch_event("#v710RemindDays", "change")
@@ -639,17 +635,12 @@ def main():
         check("Keine JavaScript-Fehler (KI/Erinnerungen)", not errors, "; ".join(errors)[:300])
         ctx.close()
 
-        print("15) Automatik-Status, Zahlungseingänge aus Kontoumsätzen, KI-Belege im Steuerpaket")
+        print("15) Automatik-Status, Zahlungseingänge aus Kontoumsätzen")
         nowz = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         dbx = FakeDropbox(); dbx.put(DATA, json.dumps(cloud).encode())
         dbx.put(SYSTEM + "/Import/automatik-status.json", json.dumps({"version": 1, "updatedAt": nowz, "components": [
             {"key": "ki", "label": "KI-Ausgaben-Automatik", "last": nowz}, {"key": "easypark", "label": "EasyPark-Import", "last": nowz},
             {"key": "check", "label": "Tägliche Prüfung (18 Uhr)", "last": nowz}]}).encode())
-        KI_DIR = "/Finanzen & Steuern/Ausgaben/Software & Abos/OpenAI"
-        dbx.put(KI_DIR + "/a.pdf", b"%PDF-a"); dbx.put(KI_DIR + "/b.pdf", b"%PDF-b")
-        dbx.put(SYSTEM + "/Import/ki-ausgaben.json", json.dumps({"version": 2, "records": [
-            {"id": "openai-A1", "date": "2026-09-03", "provider": "OpenAI", "number": "A1", "gross": 23.0, "file": KI_DIR + "/a.pdf"},
-            {"id": "openai-B2", "date": "2026-10-01", "provider": "OpenAI", "number": "B2", "gross": 40.0, "file": KI_DIR + "/b.pdf"}]}).encode())
         local = json.loads(json.dumps(cloud)); local["settings"] = dict(backup["settings"], **{k: v for k, v in local["settings"].items() if v})
         ctx, page, errors = new_page(browser, base, dbx, local)
         page.evaluate("()=>syncWithDropbox({interactive:true})")
@@ -671,14 +662,8 @@ def main():
             check("Gutschrift als Zahlungseingang erfasst (Buchungsdatum, auch in Dropbox)", len(pays) == 1 and pays[0]["key"] == target[0] and pays[0]["paidAt"] == bdate, str(pays)[:200])
             page.evaluate("()=>syncWithDropbox({interactive:true})")
             check("Zweiter Sync: keine doppelte Zahlung", len([p for p in dbx.get(DATA).get("payments", []) if p.get("source") == "bank"]) == 1)
-        # Steuerpaket mit KI-Belegen
-        page.evaluate("async()=>{ordipilotTax.setYear(2026);await ordipilotTax.exportPackage()}")
-        ki_copies = [c for c in dbx.copies if c[1].endswith(".pdf") and "/KI-Belege/" in c[1]]
-        check("Steuerpaket enthält die KI-Belege als PDF", len(ki_copies) == 2, str(dbx.copies)[:300])
-        readme = next((v[1].decode("utf-8") for k, v in dbx.files.items() if k.endswith("/liesmich.txt")), "")
-        check("LIESMICH nennt Weitere_Ausgaben und KI-Belege", "Weitere_Ausgaben_2026.csv" in readme and "KI-Belege/" in readme, readme[:300])
         # Status veraltet → Warnung in der Karte
-        dbx.put(SYSTEM + "/Import/automatik-status.json", json.dumps({"version": 1, "updatedAt": "2026-01-01T00:00:00Z", "components": [{"key": "ki", "label": "KI-Ausgaben-Automatik", "last": "2026-01-01T00:00:00Z"}]}).encode())
+        dbx.put(SYSTEM + "/Import/automatik-status.json", json.dumps({"version": 1, "updatedAt": "2026-01-01T00:00:00Z", "components": [{"key": "easypark", "label": "EasyPark-Import", "last": "2026-01-01T00:00:00Z"}]}).encode())
         page.evaluate("()=>syncWithDropbox({interactive:true})")
         page.evaluate("()=>document.querySelector('[data-tab=invoice]').click()")
         txt = page.evaluate("()=>document.getElementById('v720Watch')?.textContent||''")
