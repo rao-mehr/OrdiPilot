@@ -262,7 +262,7 @@
       el.type = 'button';
       el.id = 'v770MailHint';
       el.className = 'v770-hint no-print';
-      el.textContent = 'Versand über Gmail einrichten ›';
+      el.textContent = 'Gmail-Versand einrichten ›';
       el.onclick = () => {
         switchTab('settings');
         const gm = $('v618Gmail');

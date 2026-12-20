@@ -732,21 +732,21 @@
       s.lastTaxExport && s.lastTaxExport.year === year
         ? `Zuletzt erstellt: ${dateAT(String(s.lastTaxExport.at).slice(0, 10))} · ${esc(String(s.lastTaxExport.path).replace(ROOT + '/', ''))}`
         : '';
-    el.innerHTML = `<div class="v614-head"><div><div class="v614-title">Steuer &amp; Belege</div><div class="v614-sub">Einnahmen-Ausgaben-Übersicht für den Steuerberater</div></div>
+    el.innerHTML = `<div class="v614-head"><div><div class="v614-title">Steuer &amp; Belege</div><div class="v614-sub">Für den Steuerberater</div></div>
       <select id="v614Year" aria-label="Jahr">${years()
         .map(y => `<option ${y === year ? 'selected' : ''}>${y}</option>`)
         .join('')}</select></div>
       <div class="v614-sum">
-        <div><span>Einnahmen ${year}<small>Zahlungseingang im Jahr (Zuflussprinzip)</small></span><b>${eur(t.income)}</b></div>
-        <div><span>Erbrachte Leistungen ${year}<small>${rep.servicesY.length} Abrechnungsmonate${t.open > 0 ? ` · davon offen ${eur(t.open)}` : ''}</small></span><b>${eur(t.services)}</b></div>
-        <div><span>Parkkosten<small>${rep.parking.length} Belege${rep.parkingUnassigned.length ? ` · ${rep.parkingUnassigned.length} ohne Einsatz nicht gezählt (Parken prüfen)` : ''}</small></span><b>${rep.parkingExtra ? '− ' + eur(t.parking) : '(' + eur(t.parking) + ') nicht abgezogen'}</b></div>
+        <div><span>Einnahmen ${year}<small>Zahlungseingang im Jahr</small></span><b>${eur(t.income)}</b></div>
+        <div><span>Erbrachte Leistungen ${year}<small>${rep.servicesY.length} ${rep.servicesY.length === 1 ? 'Monat' : 'Monate'}${t.open > 0 ? ` · offen ${eur(t.open)}` : ''}</small></span><b>${eur(t.services)}</b></div>
+        <div><span>Parkkosten<small>${rep.parking.length} Belege${rep.parkingUnassigned.length ? ` · ${rep.parkingUnassigned.length} nicht zugeordnet` : ''}</small></span><b>${rep.parkingExtra ? '− ' + eur(t.parking) : '(' + eur(t.parking) + ') nicht abgezogen'}</b></div>
         <div><span>Fahrtkosten<small>${rep.carTrips.length} Fahrten${rep.fromWork ? ` (${rep.fromHome} ab Wohnung, ${rep.fromWork} ab Arbeit)` : ''} · ${String(t.tripKm).replace('.', ',')} km × ${String(rep.rate.toFixed(2)).replace('.', ',')} €</small></span><b>− ${eur(t.trips)}</b></div>
         ${s.expensesEnabled ? `<div><span>Weitere Betriebsausgaben<small>${rep.expenses.length} Posten</small></span><b>− ${eur(t.other)}</b></div>` : ''}
         <div class="v614-total"><span>Vorläufiger Überschuss</span><b>${signed(t.surplus)}</b></div>
       </div>
-      <div class="v614-note">Nur die Posten aus OrdiPilot – weitere Betriebsausgaben (z. B. Kammer, Versicherung, Fortbildung) und die steuerliche Beurteilung kommen vom Steuerberater.</div>
+      <div class="v614-note">Nur Posten aus OrdiPilot. Weitere Ausgaben und die steuerliche Beurteilung macht der Steuerberater.</div>
       ${typeof window.ordipilotTaxExtra === 'function' ? window.ordipilotTaxExtra(rep, year) : ''}
-      ${rep.missingKm.length || rep.missingWorkKm.length ? `<div class="v614-warn">Für die Fahrtkosten fehlt ${rep.missingKm.length ? `die Entfernung Wohnung → ${rep.missingKm.map(r => esc(r.name || 'Ordination')).join(', ')}` : ''}${rep.missingKm.length && rep.missingWorkKm.length ? ' und ' : ''}${rep.missingWorkKm.length ? `die Entfernung Arbeit → ${rep.missingWorkKm.map(r => esc(r.name || 'Ordination')).join(', ')}` : ''} – unten unter „Fahrten“ eintragen.</div>` : ''}
+      ${rep.missingKm.length || rep.missingWorkKm.length ? `<div class="v614-warn">Fahrtkosten: Entfernung fehlt (${[...rep.missingKm.map(r => 'Wohnung → ' + esc(r.name || 'Ordination')), ...rep.missingWorkKm.map(r => 'Arbeit → ' + esc(r.name || 'Ordination'))].join(', ')}) – unter „Fahrten“ eintragen.</div>` : ''}
       <details ${openPay || openSections.has('v614Pays') ? 'open' : ''} id="v614Pays"><summary>Zahlungseingänge <span>${rep.servicesY.filter(x => x.status === 'bezahlt').length}/${rep.servicesY.filter(x => x.gross > 0).length} bezahlt</span></summary><div class="v614-list">${payRows}</div>
         ${bulk.length > 1 ? `<div class="v614-settings"><button class="btn soft" id="v614Bulk">${bulk.length} ältere offene Monate als bezahlt markieren</button><div class="help">Für Monate, die sicher im Jahr ${year} bezahlt wurden, aber deren genaues Datum du nicht mehr weißt. Für die Jahresrechnung zählt nur das Jahr.</div></div>` : ''}</details>
       <details ${openSections.has('v614Trips') ? 'open' : ''} id="v614Trips"><summary>Fahrten <span>${rep.carTrips.length} · ${eur(t.trips)}${rep.tripsWithoutParking ? ` · ${rep.tripsWithoutParking} ohne Parkbeleg` : ''}</span></summary>
@@ -801,9 +801,9 @@
           <div class="help">Nur Ausgaben für die Vertretungstätigkeit. Bei gemischt genutzten Dingen (Handy, Internet) den betrieblichen Anteil eintragen. Was absetzbar ist, entscheidet der Steuerberater.</div>
         </div>
         <div class="v614-list">${rep.expenses.map(x => `<div class="v614-row"><div><div class="t">${esc(x.category)} · ${eur(x.deductible)}</div><div class="m">${dateAT(x.date)}${x.note ? ` · ${esc(x.note)}` : ''}${x.share < 100 ? ` · ${x.share} % von ${eur(x.amount)}` : ''}</div></div><button class="v614-pill open" data-expdel="${esc(x.id)}" aria-label="Entfernen">entfernen</button></div>`).join('') || '<div class="v614-row"><div class="m">Noch keine Ausgaben für dieses Jahr.</div></div>'}</div></details>`
-          : `<button class="btn" id="v616ExpOn" style="width:100%;margin-top:4px">+ Weitere Betriebsausgaben erfassen (erweitert)</button>`
+          : `<button class="btn" id="v616ExpOn" style="width:100%;margin-top:4px">+ Weitere Ausgaben</button>`
       }
-      <div class="v614-buttons"><button class="btn primary" id="v614Export">Steuerpaket ${year} in Dropbox erstellen</button><button class="btn soft" id="v614Share">Dateien teilen / herunterladen</button></div>
+      <div class="v614-buttons"><button class="btn primary" id="v614Export">Steuerpaket ${year} erstellen</button><button class="btn soft" id="v614Share">Teilen / Herunterladen</button></div>
       <div class="v614-status" id="v614Status">${esc(statusText || lastExp)}</div>`;
   }
   function setStatus(t) {

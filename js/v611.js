@@ -159,8 +159,7 @@
       locked = !!(rec && (rec.signedAt || rec.mailOpenedAt)),
       reasons = [];
     if (!done.length) reasons.push('keine abgeschlossenen Einsätze');
-    if (pending.length)
-      reasons.push(`${pending.length} ${pending.length === 1 ? 'Einsatz' : 'Einsätze'} noch offen/geplant`);
+    if (pending.length) reasons.push(`${pending.length} ${pending.length === 1 ? 'Einsatz' : 'Einsätze'} offen`);
     if (unassigned.length)
       reasons.push(`${unassigned.length} ${unassigned.length === 1 ? 'Parkvorgang' : 'Parkvorgänge'} ungeklärt`);
     return {
@@ -441,9 +440,8 @@
         applyRecipientToLegacy(state.settings.activeRecipientId, false);
         baseRenderInvoiceV611();
         renderInvoiceRecipientTiles();
-        const r = activeRecipient();
         const title = document.querySelector('.invoice-create-title');
-        if (title) title.textContent = `Honorarnote · ${r.name || 'Empfänger'}`;
+        if (title) title.textContent = 'Honorarnote';
       }
   );
   OrdiPilotExt.extend(
@@ -914,7 +912,7 @@
       help.textContent =
         'Einsätze nach Monaten klar gegliedert – Status, Zeit, Honorar, Parken und Bemerkung auf einen Blick.';
     document.querySelectorAll('.footer-note').forEach(el => {
-      if (/Version/i.test(el.textContent)) el.textContent = 'Version 7.8.4';
+      if (/Version/i.test(el.textContent)) el.textContent = 'Version 7.8.5';
     });
     applyRecipientToLegacy(state.settings.activeRecipientId, false);
     if (window.setRecipientName) {

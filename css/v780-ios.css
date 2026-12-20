@@ -769,3 +769,71 @@ html body #v770Connections .v770-check + .help:empty {
 html body #v770Connections .v611-settings-copy small[hidden] {
   display: none;
 }
+
+/* V7.8.5 – Abrechnung: eine Schriftskala. Titel 17 · Text 15 · Nebentext 13 · Zahlen 22 */
+html body #panel-invoice .invoice-create-title,
+html body #panel-invoice .v614-title,
+html body #panel-invoice .v619-head > span,
+html body #panel-invoice .v770-month-title,
+html body #panel-invoice .v611-invoice-recipient strong {
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+}
+html body #panel-invoice .v614-sub,
+html body #panel-invoice .v614-note,
+html body #panel-invoice .v619-sub,
+html body #panel-invoice .v619-hint,
+html body #panel-invoice .help,
+html body #panel-invoice small,
+html body #panel-invoice label,
+html body #panel-invoice .invoice-total-label,
+html body #panel-invoice #invoiceTotalMeta,
+html body #panel-invoice .v614-list .m,
+html body #panel-invoice .v614-warn,
+html body #panel-invoice #invoiceWarning,
+html body #panel-invoice #v63InvoiceReadiness,
+html body #panel-invoice #v617Toggle,
+html body #panel-invoice .doc-status-pill,
+html body #panel-invoice .v614-pill,
+html body #panel-invoice .state,
+html body #panel-invoice details > summary > span {
+  font-size: 13px !important;
+  line-height: 1.35 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+html body #panel-invoice .v614-sub,
+html body #panel-invoice .v614-note,
+html body #panel-invoice .v619-sub,
+html body #panel-invoice .v619-hint,
+html body #panel-invoice .help,
+html body #panel-invoice small,
+html body #panel-invoice .invoice-total-label {
+  color: #6c6c70 !important;
+  font-weight: 400 !important;
+}
+html body #panel-invoice .v614-sum span,
+html body #panel-invoice .v614-total span,
+html body #panel-invoice .v614-sum b,
+html body #panel-invoice .v614-total b,
+html body #panel-invoice .v619-row,
+html body #panel-invoice .v619-check,
+html body #panel-invoice details > summary,
+html body #panel-invoice #invoiceNumberDisplay,
+html body #panel-invoice .v614-list .t,
+html body #panel-invoice .btn,
+html body #panel-invoice #v770MailHint {
+  font-size: 15px !important;
+  line-height: 1.3 !important;
+}
+html body #panel-invoice .v614-sum small,
+html body #panel-invoice .v614-total small {
+  display: block;
+  font-size: 13px !important;
+}
+html body #panel-invoice #invoiceTotalValue,
+html body #panel-invoice .v611-invoice-recipient .sum {
+  font-size: 22px !important;
+  font-weight: 750 !important;
+}

@@ -228,7 +228,7 @@
         renderInvoice();
       });
     }
-    tg.innerHTML = `<input type="checkbox" ${sig ? 'checked' : ''}> ${esc(recipient().name || 'Empfänger')} verlangt eine Signatur mit ID Austria`;
+    tg.innerHTML = `<input type="checkbox" ${sig ? 'checked' : ''}> ${esc(recipient().name || 'Empfänger')} verlangt ID-Austria-Signatur`;
     let gm = document.getElementById('v618Gmail');
     if (!gm) {
       gm = document.createElement('details');

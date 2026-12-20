@@ -311,7 +311,7 @@ def main():
         check("Steuer-Karte im Honorar-Bereich sichtbar", page.is_visible("#v614Tax"))
         check("Leistungen = Summe der abgeschlossenen Einsätze", rep["totals"]["services"] == exp_services and exp_services > 0, str(rep["totals"]))
         check("Ohne erfasste Zahlungen: Einnahmen 0, alles offen", rep["totals"]["income"] == 0 and rep["totals"]["open"] == rep["totals"]["services"])
-        check("Fehlende Entfernung wird angezeigt", page.is_visible("text=fehlt die Entfernung"))
+        check("Fehlende Entfernung wird angezeigt", page.is_visible("text=Entfernung fehlt ("))
         # Zahlung über die Oberfläche erfassen
         page.click("#v614Pays summary")
         page.locator("[data-pay]").first.click()
