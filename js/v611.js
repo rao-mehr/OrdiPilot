@@ -914,8 +914,7 @@
       help.textContent =
         'Einsätze nach Monaten klar gegliedert – Status, Zeit, Honorar, Parken und Bemerkung auf einen Blick.';
     document.querySelectorAll('.footer-note').forEach(el => {
-      if (/Version/i.test(el.textContent))
-        el.textContent = el.textContent.replace(/Version\s*[0-9.]+/i, 'Version 7.7.1');
+      if (/Version/i.test(el.textContent)) el.textContent = 'Version 7.8.0';
     });
     applyRecipientToLegacy(state.settings.activeRecipientId, false);
     if (window.setRecipientName) {
