@@ -837,3 +837,31 @@ html body #panel-invoice .v611-invoice-recipient .sum {
   font-size: 22px !important;
   font-weight: 750 !important;
 }
+
+/* V7.8.6 – nichts darf breiter als der Bildschirm werden (iOS zoomt sonst heraus); Tab-Symbole gleich groß */
+html,
+html body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+html body .v614-settings {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+html body .v614-settings label,
+html body .v614-settings input,
+html body .v614-settings select,
+html body .v614-card input,
+html body .v614-card select,
+html body .v619-card input {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+html body .tabs .tab-icon {
+  width: 24px !important;
+  height: 24px !important;
+}
+html body .tabs .tab-icon svg {
+  width: 24px !important;
+  height: 24px !important;
+}
