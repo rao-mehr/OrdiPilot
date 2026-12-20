@@ -912,7 +912,7 @@
       help.textContent =
         'Einsätze nach Monaten klar gegliedert – Status, Zeit, Honorar, Parken und Bemerkung auf einen Blick.';
     document.querySelectorAll('.footer-note').forEach(el => {
-      if (/Version/i.test(el.textContent)) el.textContent = 'Version 7.8.5';
+      if (/Version/i.test(el.textContent)) el.textContent = 'Version 7.8.6';
     });
     applyRecipientToLegacy(state.settings.activeRecipientId, false);
     if (window.setRecipientName) {
