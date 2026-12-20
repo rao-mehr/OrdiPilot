@@ -2389,8 +2389,7 @@ function renderInvoiceReadinessV63() {
   else if (read.ready)
     v63InvoiceReadiness.textContent =
       '✓ Alle erfassten Einsätze sind bestätigt und alle beruflichen Parkvorgänge geklärt.';
-  else
-    v63InvoiceReadiness.textContent = `Noch nicht vollständig: ${read.reasons.join(' · ')}. Vorzeitige Erstellung ist nur nach ausdrücklicher Bestätigung möglich.`;
+  else v63InvoiceReadiness.textContent = read.reasons.join(' · ');
 }
 function renderInvoiceHistoryV63() {
   if (!window.v63InvoiceHistory) return;
@@ -2494,7 +2493,7 @@ function renderInvoice() {
   if (!s.recipientName || !s.recipientAddress) missing.push('Empfänger');
   if (!s.iban) missing.push('IBAN');
   invoiceWarning.style.display = missing.length ? 'block' : 'none';
-  invoiceWarning.textContent = missing.length ? `Noch ergänzen: ${missing.join(', ')}.` : '';
+  invoiceWarning.textContent = missing.length ? `Fehlt: ${missing.join(', ')}` : '';
   renderInvoiceWorkflow();
 }
 

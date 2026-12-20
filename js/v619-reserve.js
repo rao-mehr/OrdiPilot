@@ -62,9 +62,9 @@
     return `<div class="v619-card" id="v619Reserve">
       <div class="v619-head"><span>Rücklage für Steuern &amp; Abgaben</span>${p ? `<b>${eur(amount)}</b>` : ''}</div>
       <label class="v619-row">Anteil vom Überschuss<span><input id="v619Pct" type="number" min="0" max="100" step="1" inputmode="decimal" value="${p || ''}" placeholder="z. B. 45"> %</span></label>
-      ${p ? `<div class="v619-sub">${p} % von ${eur(Math.max(0, t.surplus))} vorläufigem Überschuss ${esc(year)}${t.open > 0 ? ` · offene Honorare (${eur(t.open)}) zählen erst bei Zahlungseingang` : ''}</div>` : '<div class="v619-sub">Prozentsatz eintragen, dann zeigt OrdiPilot, wie viel du zurücklegen solltest.</div>'}
-      <label class="v619-check"><input type="checkbox" id="v619Est" ${s.estPrepayments ? 'checked' : ''}> Ich leiste Einkommensteuer-Vorauszahlungen – zum 15.2., 15.5., 15.8. und 15.11. erinnern</label>
-      <div class="v619-hint">Orientierung, keine Steuerberechnung. Das Vertretungshonorar kommt zu deinem Gehalt dazu und wird deshalb meist mit deinem höchsten Steuersatz besteuert; dazu können Beiträge (z. B. Wohlfahrtsfonds, Sozialversicherung) kommen. Den Prozentsatz am besten mit dem Steuerberater festlegen.</div>
+      ${p ? `<div class="v619-sub">${p} % von ${eur(Math.max(0, t.surplus))} vorläufigem Überschuss ${esc(year)}${t.open > 0 ? ` · offene Honorare (${eur(t.open)}) zählen erst bei Zahlungseingang` : ''}</div>` : '<div class="v619-sub">Prozentsatz eintragen – OrdiPilot zeigt den Betrag.</div>'}
+      <label class="v619-check"><input type="checkbox" id="v619Est" ${s.estPrepayments ? 'checked' : ''}> ESt-Vorauszahlungen (15.2., 15.5., 15.8., 15.11.) erinnern</label>
+      <div class="v619-hint">Nur zur Orientierung. Das Honorar kommt zum Gehalt dazu und wird meist mit dem höchsten Steuersatz besteuert, dazu Beiträge (Wohlfahrtsfonds, SV). Prozentsatz mit dem Steuerberater festlegen.</div>
     </div>`;
   };
   OrdiPilotBoot.add('v619-reserve:1', () => {
