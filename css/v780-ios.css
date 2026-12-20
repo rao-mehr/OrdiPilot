@@ -705,3 +705,56 @@ html body #panel-year .grid6 .card.kpi:not(:has(#kpiForecast, #kpiParking, #kpiD
 html body #panel-year .chart-card:has(#cumulativeChart, #weekdayChart) {
   display: none;
 }
+
+/* V7.8.3 – Statusleiste/Notch: Inhalt beginnt darunter; Empfänger-Karten als volle iOS-Zeilen */
+html body {
+  padding-top: calc(env(safe-area-inset-top, 0px) + 12px) !important;
+}
+html body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: env(safe-area-inset-top, 0px);
+  background: #f2f2f7;
+  z-index: 9999;
+  pointer-events: none;
+}
+html body .v611-invoice-recipients {
+  grid-template-columns: 1fr !important;
+  gap: 8px;
+}
+html body .v611-invoice-recipient {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: 12px;
+  padding: 14px 16px !important;
+  border: 0 !important;
+  border-radius: 12px !important;
+  background: #fff !important;
+  box-shadow: none !important;
+}
+html body .v611-invoice-recipient.active {
+  outline: 2px solid #007aff;
+}
+html body .v611-invoice-recipient strong {
+  font-size: 17px !important;
+  grid-column: 1;
+}
+html body .v611-invoice-recipient .sum {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  margin: 0 !important;
+  font-size: 20px !important;
+  color: #000 !important;
+}
+html body .v611-invoice-recipient small {
+  font-size: 13px !important;
+  grid-column: 1;
+}
+html body .v611-invoice-recipient .state {
+  grid-column: 1;
+  justify-self: start;
+}
