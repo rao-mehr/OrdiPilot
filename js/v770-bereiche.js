@@ -125,7 +125,7 @@
       ? `<div class="v770-head">Zu erledigen · ${list.length}</div>${shown
           .map(
             (t, i) =>
-              `<button type="button" class="v770-row" data-v770-task="${i}"><span><strong>${esc(t.title)}</strong><small>${esc(t.sub)}</small></span><em>${esc(t.action)} ›</em></button>`
+              `<button type="button" class="v770-row" data-v770-task="${i}" aria-label="${esc(t.title)} – ${esc(t.action)}"><span><strong>${esc(t.title)}</strong><small>${esc(t.sub)}</small></span><em aria-hidden="true">›</em></button>`
           )
           .join(
             ''

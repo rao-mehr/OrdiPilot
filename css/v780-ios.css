@@ -1,0 +1,615 @@
+/* OrdiPilot V7.8.0 – einheitliche iOS-Optik. Nur Gestaltung, keine Funktion.
+   Liegt als letzte Schicht über allen älteren Stylesheets und vereinheitlicht:
+   Schrift, Farben, Karten/Listen, Buttons, Status, Tab-Leiste, Segment-Schalter. */
+
+:root {
+  --v780-font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, 'Helvetica Neue', Arial, sans-serif;
+  --v780-bg: #f2f2f7;
+  --v780-card: #fff;
+  --v780-label: #000;
+  --v780-secondary: #6c6c70;
+  --v780-sep: rgba(60, 60, 67, 0.14);
+  --v780-fill: rgba(118, 118, 128, 0.12);
+  --v780-blue: #007aff;
+  --v780-green: #248a3d;
+  --v780-orange: #b25000;
+  --v780-red: #d70015;
+  --v780-r: 12px;
+  --bg: var(--v780-bg);
+  --card: var(--v780-card);
+  --ink: var(--v780-label);
+  --muted: var(--v780-secondary);
+  --line: var(--v780-sep);
+  --accent: var(--v780-blue);
+  --accent2: var(--v780-fill);
+  --ok: var(--v780-green);
+  --warn: var(--v780-orange);
+  --danger: var(--v780-red);
+  --shadow: none;
+  --r: var(--v780-r);
+}
+
+/* ---- Schrift & Grund ---- */
+html body,
+html body * {
+  font-family: var(--v780-font) !important;
+}
+html body {
+  background: var(--v780-bg);
+  color: var(--v780-label);
+  -webkit-font-smoothing: antialiased;
+}
+html body .app {
+  padding-left: 16px;
+  padding-right: 16px;
+}
+html body header {
+  display: none;
+}
+
+/* ---- Überschriften: nur Hauptbereiche tragen einen großen Titel ---- */
+html body .v6-page-title {
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  padding-left: 0;
+}
+html body .v6-page-title:before {
+  display: none;
+}
+html body .v6-page-sub {
+  display: none;
+}
+html body #panel-invoice .v6-page-head,
+html body #panel-entries .v6-page-head > div:first-child,
+html body #panel-parking .v6-page-head > div:first-child {
+  display: none;
+}
+html body #panel-entries .v6-page-head,
+html body #panel-parking .v6-page-head {
+  justify-content: flex-end;
+  margin: 0 0 10px;
+}
+html body .v6-section-title,
+html body .invoice-create-title,
+html body .v67-close-title {
+  font-size: 17px;
+  font-weight: 600;
+}
+html body .invoice-create-sub,
+html body .v6-section-head .help,
+html body .invoice-id-info {
+  display: none;
+}
+
+/* ---- Karten: weiß, flach, ohne Rand, Verläufe und Schatten ---- */
+html body .card,
+html body .v6-hero,
+html body .v6-section,
+html body .v6-more,
+html body .v6-panel-card,
+html body .calendar-card,
+html body .invoice-create-card,
+html body .invoice-flow-card,
+html body .invoice-preview-card,
+html body .v67-close-card,
+html body .v67-month-card,
+html body .v67-day-detail,
+html body .v62-auto-card,
+html body .v62-finance-list,
+html body .v750-import,
+html body .v770-box,
+html body .v62-finance-kpi,
+html body .v6-year-cell,
+html body .v6-hero-stats > div,
+html body .v6-entry-shell,
+html body .v6-entry-toolbar .field,
+html body .v6-section:nth-of-type(4) {
+  background: var(--v780-card) !important;
+  border: 0 !important;
+  border-radius: var(--v780-r) !important;
+  box-shadow: none !important;
+}
+html body .v6-hero:after,
+html body .next-shift:after {
+  display: none;
+}
+html body .v6-section-head {
+  background: none;
+}
+html body .v6-hero-amount,
+html body .v6-year-cell strong,
+html body .v6-row-amount,
+html body .invoice-total-value,
+html body .v6-mini-value,
+html body .invoice-total-meta {
+  color: var(--v780-label);
+}
+
+/* ---- Buttons: ein gefüllter Hauptbutton, alles andere Textbutton ---- */
+html body .btn,
+html body .btn.soft {
+  background: transparent !important;
+  color: var(--v780-blue);
+  box-shadow: none !important;
+  border: 0 !important;
+  border-radius: var(--v780-r);
+  font-weight: 500;
+  min-height: 44px;
+}
+html body .btn.primary {
+  background: var(--v780-blue) !important;
+  color: #fff;
+  font-weight: 600;
+}
+html body .btn.danger {
+  color: var(--v780-red);
+}
+html body .btn:active {
+  opacity: 0.55;
+}
+html body .btn b {
+  font-weight: 600;
+}
+html body .v750-import .btn small {
+  display: none;
+}
+
+/* ---- Status: Text statt farbiger Pillen ---- */
+html body .doc-status-pill,
+html body .v67-close-status,
+html body .badge,
+html body .v63-month-status,
+html body .entry-today-badge {
+  background: none !important;
+  border: 0 !important;
+  padding: 0 !important;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 0;
+  color: var(--v780-secondary);
+}
+html body .doc-status-pill.ok,
+html body .v67-close-status.ready {
+  color: var(--v780-green);
+}
+html body .doc-status-pill.blue,
+html body .v67-close-status.locked {
+  color: var(--v780-blue);
+}
+html body .v67-close-status:not(.ready):not(.locked) {
+  color: var(--v780-orange);
+}
+
+/* ---- Hinweise: grau und ruhig statt gelber Kästen ---- */
+html body .invoice-warning-mini,
+html body .v63-readiness,
+html body .note {
+  background: none !important;
+  border: 0 !important;
+  padding: 4px 0 !important;
+  color: var(--v780-orange);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* ---- Tab-Leiste: iOS-Stil ---- */
+html body .tabs {
+  background: rgba(249, 249, 249, 0.94);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  border: 0;
+  border-top: 0.5px solid rgba(60, 60, 67, 0.29);
+  border-radius: 0;
+  box-shadow: none;
+}
+html body .tab {
+  background: none !important;
+  box-shadow: none !important;
+  color: #8e8e93;
+  font-weight: 500;
+}
+html body .tab.active {
+  color: var(--v780-blue);
+}
+html body .tab.active .tab-icon {
+  background: none;
+  padding: 0;
+  height: auto;
+  min-width: 0;
+  margin-top: 0;
+}
+html body .tab-label {
+  font-size: 10px;
+  font-weight: 500;
+}
+
+/* ---- Segment-Schalter ---- */
+html body .v67-segment {
+  background: var(--v780-fill);
+  border-radius: 9px;
+  padding: 2px;
+}
+html body .v67-segment button {
+  border-radius: 7px;
+  color: var(--v780-label);
+  font-size: 13px;
+  font-weight: 500;
+  min-height: 32px;
+}
+html body .v67-segment button.active {
+  background: #fff;
+  color: var(--v780-label);
+  font-weight: 600;
+  box-shadow:
+    0 3px 8px rgba(0, 0, 0, 0.12),
+    0 3px 1px rgba(0, 0, 0, 0.04);
+}
+
+/* ---- Nächster Einsatz: ruhiges Blau ohne Verlauf ---- */
+html body .next-shift:not(.is-empty) {
+  background: var(--v780-blue) !important;
+  border-radius: var(--v780-r) !important;
+  box-shadow: none !important;
+}
+
+/* ---- Einrichten: Listen wie iOS-Einstellungen ---- */
+html body .v611-settings-menu,
+html body #v770Connections .v770-rows,
+html body #v770Connections .v770-moved {
+  gap: 0;
+}
+html body .v611-settings-menu,
+html body #v770Connections {
+  gap: 0;
+  max-width: none;
+}
+html body .v611-settings-group-title {
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: var(--v780-secondary);
+  margin: 24px 16px 6px;
+}
+html body #v770Connections .v611-settings-group-title {
+  margin-top: 8px;
+}
+html body .v611-settings-row,
+html body #v770Connections .v770-moved > details {
+  background: var(--v780-card);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 10px 16px;
+  grid-template-columns: 30px minmax(0, 1fr) auto;
+  gap: 12px;
+  min-height: 44px;
+}
+html body .v611-settings-row + .v611-settings-row,
+html body #v770Connections .v770-moved > details + details {
+  border-top: 0.5px solid var(--v780-sep);
+}
+html body .v611-settings-group-title + .v611-settings-row,
+html body #v770Connections .v770-rows > .v611-settings-row:first-child,
+html body #v770Connections .v770-moved > details:first-child {
+  border-top-left-radius: var(--v780-r);
+  border-top-right-radius: var(--v780-r);
+}
+html body .v611-settings-row:last-child,
+html body .v611-settings-row:has(+ :not(.v611-settings-row)),
+html body #v770Connections .v770-rows > .v611-settings-row:last-child,
+html body #v770Connections .v770-moved > details:last-child {
+  border-bottom-left-radius: var(--v780-r);
+  border-bottom-right-radius: var(--v780-r);
+}
+html body .v611-settings-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  background: var(--v780-blue);
+  color: #fff;
+}
+html body .v611-settings-icon svg {
+  width: 18px;
+  height: 18px;
+}
+html body .v611-settings-copy {
+  display: block;
+  min-width: 0;
+}
+html body .v611-settings-copy strong {
+  font-size: 17px;
+  font-weight: 400;
+}
+html body .v611-settings-copy small {
+  display: none;
+  font-size: 15px;
+  color: var(--v780-secondary);
+  white-space: nowrap;
+}
+html body #v770Connections .v611-settings-copy small {
+  display: block;
+}
+html body .v770-missing {
+  color: var(--v780-orange) !important;
+  font-weight: 400 !important;
+}
+html body .v611-settings-chevron {
+  color: #c4c4c7;
+}
+html body .v770-check {
+  margin-top: 16px;
+}
+html body .footer-note {
+  font-size: 13px;
+  color: var(--v780-secondary);
+  text-align: center;
+  margin-top: 24px;
+}
+
+/* ---- Heute: Aufgabenliste ---- */
+html body .v770-head {
+  font-size: 13px;
+  font-weight: 400;
+  text-transform: uppercase;
+  color: var(--v780-secondary);
+}
+html body .v770-row {
+  min-height: 48px;
+}
+html body .v770-row strong {
+  font-weight: 400;
+  font-size: 17px;
+}
+html body .v770-row small {
+  font-size: 13px;
+}
+html body .v770-row em {
+  color: #c4c4c7;
+  font-weight: 400;
+}
+html body .v770-more {
+  font-weight: 400;
+}
+html body .v770-done {
+  font-weight: 400;
+  color: var(--v780-green);
+}
+
+/* ---- Eingabefelder ---- */
+html body input,
+html body select,
+html body textarea {
+  border-radius: 10px;
+}
+
+/* ---- Listen und Karten in Einsätze / Parken / Heute ---- */
+html body .v611-entry-card,
+html body .v67-agenda-row,
+html body .v615-day,
+html body .v62-month-group,
+html body .v67-close-step,
+html body .v611-invoice-recipient {
+  background: var(--v780-card) !important;
+  border: 0 !important;
+  border-radius: var(--v780-r) !important;
+  box-shadow: none !important;
+}
+html body .v611-entry-card {
+  border-left: 0 !important;
+}
+html body .v611-entry-card + .v611-entry-card,
+html body .v615-day + .v615-day {
+  border-top: 0.5px solid var(--v780-sep) !important;
+  border-top-left-radius: 0 !important;
+  border-top-right-radius: 0 !important;
+}
+html body .v615-day.unassigned .v615-cov,
+html body .v615-cov.part {
+  color: var(--v780-orange);
+  background: none;
+}
+html body .v611-iconbtn,
+html body .iconbtn {
+  background: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  color: var(--v780-secondary);
+}
+html body .v611-iconbtn.danger,
+html body .iconbtn.danger {
+  color: var(--v780-red);
+}
+html body .v615-filter button {
+  background: var(--v780-fill) !important;
+  border: 0 !important;
+  color: var(--v780-label);
+  font-weight: 500;
+  box-shadow: none !important;
+}
+html body .v615-filter button.on {
+  background: var(--v780-blue) !important;
+  color: #fff;
+}
+html body .v67-entry-actions button {
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: var(--v780-blue);
+  font-weight: 500;
+  min-height: 44px;
+}
+html body .v67-entry-actions button.primary {
+  background: var(--v780-blue) !important;
+  color: #fff;
+  font-weight: 600;
+}
+html body .v67-month-actions button,
+html body .v67-cal-nav,
+html body .v67-month-actions .today {
+  background: none !important;
+  color: var(--v780-blue);
+  box-shadow: none !important;
+}
+html body .v67-close-step {
+  border-top: 0 !important;
+}
+html body .v611-invoice-recipient .state,
+html body .v611-invoice-recipient .state.blue {
+  background: none !important;
+  padding: 0 !important;
+  color: var(--v780-blue);
+}
+html body .invoice-total-value {
+  white-space: nowrap;
+}
+html body .invoice-total-box {
+  background: none;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* ---- Einrichten: Zeilen, die bisher eigene Rahmen hatten ---- */
+html body #v770Connections,
+html body .v611-settings-menu {
+  min-width: 0;
+  max-width: 100%;
+}
+html body #v770Connections .v611-settings-copy {
+  display: block;
+}
+html body #v770Connections .v611-settings-copy small {
+  display: block;
+  font-size: 13px;
+}
+html body #v770Connections .v770-moved > details {
+  min-width: 0;
+  overflow: hidden;
+  padding: 0;
+}
+html body #v770Connections .v770-moved > details > summary {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  padding: 10px 16px;
+  font-size: 17px;
+  font-weight: 400;
+  min-height: 44px;
+}
+html body #v770Connections .v770-moved > details > summary > span {
+  font-weight: 400;
+  font-size: 15px;
+  color: var(--v780-secondary);
+}
+html body #v616Guide,
+html body #v616Guide > summary {
+  border: 0;
+  box-shadow: none;
+}
+
+/* ---- Status und Zähler: Text statt Pillen, Balken ausblenden ---- */
+html body .v611-status,
+html body .v615-chip,
+html body .v615-counts span {
+  background: none !important;
+  border: 0 !important;
+  padding: 0 !important;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--v780-secondary) !important;
+}
+html body .vs-planned .v615-chip,
+html body .vs-planned .v611-status {
+  color: var(--v780-blue) !important;
+}
+html body .vs-today .v615-chip,
+html body .vs-today .v611-status {
+  color: #5e5ce6 !important;
+}
+html body .vs-done .v615-chip,
+html body .vs-done .v611-status {
+  color: var(--v780-green) !important;
+}
+html body .v615-bar {
+  display: none;
+}
+html body .v615-counts {
+  gap: 10px;
+}
+html body .v611-entry-card:before,
+html body .v611-entry-card:after {
+  display: none !important;
+}
+html body .v611-park-card,
+html body .v611-park-card.unassigned,
+html body .v615-day-body {
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html body .v611-info-chip {
+  background: none !important;
+  border: 0 !important;
+  padding: 0 !important;
+  color: var(--v780-secondary);
+}
+html body .v6-entry-toolbar label,
+html body .v62-finance-filters label {
+  display: none;
+}
+html body .v6-entry-toolbar input,
+html body .v6-entry-toolbar select,
+html body .v62-finance-filters select {
+  background: var(--v780-fill) !important;
+  border: 0 !important;
+  min-height: 36px;
+  border-radius: 10px;
+}
+html body #invoiceFileHint {
+  display: none;
+}
+
+/* ---- Tagesdetail, Import und weitere Reste ---- */
+html body .v67-entry-status,
+html body .v67-entry-status.done,
+html body .v67-entry-status.open {
+  background: none !important;
+  border: 0 !important;
+  padding: 0 !important;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--v780-orange);
+}
+html body .v67-entry-status.done {
+  color: var(--v780-green);
+}
+html body .v67-entry-actions button.route {
+  color: var(--v780-blue);
+}
+html body .v67-entry-time {
+  color: var(--v780-label);
+}
+html body .v750-imp-row {
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+html body .v750-imp-row .btn {
+  align-items: flex-start;
+  border-radius: 0;
+  min-height: 44px;
+  padding: 10px 4px;
+}
+html body .v750-imp-row .btn + .btn {
+  border-top: 0.5px solid var(--v780-sep) !important;
+}
+html body .v615-nopark-card {
+  background: var(--v780-card) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: var(--v780-r) !important;
+}
+html body .v67-close-step b,
+html body .v67-close-step strong {
+  font-weight: 500;
+}
