@@ -613,3 +613,28 @@ html body .v67-close-step b,
 html body .v67-close-step strong {
   font-weight: 500;
 }
+
+/* V7.8.1 – Schalter „Schon abschließen“ */
+html body .v781-vorab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 12px 0;
+  padding: 12px 14px;
+  background: #fff;
+  border-radius: 12px;
+  font-size: 16px;
+  color: var(--v780-ink, #000);
+}
+html body .v781-vorab input {
+  flex: none;
+  width: 22px !important;
+  height: 22px !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  accent-color: #007aff;
+}
