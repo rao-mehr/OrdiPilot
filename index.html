@@ -8,12 +8,12 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="OrdiPilot">
-<link rel="manifest" href="manifest.webmanifest?v=780">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/ordipilot-v6161-180.png?v=780">
+<link rel="manifest" href="manifest.webmanifest?v=781">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/ordipilot-v6161-180.png?v=781">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/ordipilot-v6161-32.png">
-<link rel="apple-touch-icon-precomposed" sizes="180x180" href="icons/ordipilot-v6161-180.png?v=780">
+<link rel="apple-touch-icon-precomposed" sizes="180x180" href="icons/ordipilot-v6161-180.png?v=781">
 <title>OrdiPilot</title>
-<link rel="stylesheet" href="css/base.css?v=780">
+<link rel="stylesheet" href="css/base.css?v=781">
 </head>
 <body>
 <div class="app">
@@ -194,15 +194,15 @@
   <div class="v67-cal-top"><div class="v67-cal-kicker">Einsatzplanung</div><div class="v67-cal-title">Kalender</div><div class="v67-cal-sub" id="v67CalSub">Termine auf einen Blick</div><button type="button" class="modal-close-x" id="v67CalClose" aria-label="Schließen">×</button></div>
 </div></dialog>
 
-<dialog id="entryDialog"><form method="dialog" class="entry-modal" id="entryForm"><div class="entry-modal-head"><h3 id="entryModalTitle">Einsatz planen</h3><div class="help" id="entryModalSub">Datum und voraussichtliche Arbeitszeit festlegen.</div><button type="button" class="modal-close-x" id="entryCloseTop" aria-label="Schließen">×</button></div><div class="entry-content"><div class="entry-confirm-banner" id="entryConfirmBanner"></div><div class="entry-date-card"><div class="entry-date-top"><span class="entry-date-title">DATUM</span><span class="entry-today-badge" id="entryTodayBadge">Heute</span></div><div class="entry-planner-calendar" id="entryPlannerCalendar"><div class="entry-planner-head"><button type="button" class="entry-cal-nav" id="entryCalPrev" aria-label="Vorheriger Monat">‹</button><strong id="entryCalTitle">September 2026</strong><div class="entry-cal-actions"><button type="button" class="entry-cal-today" id="entryCalToday">Heute</button><button type="button" class="entry-cal-nav" id="entryCalNext" aria-label="Nächster Monat">›</button></div></div><div class="entry-planner-weekdays"><span>Mo</span><span>Di</span><span>Mi</span><span>Do</span><span>Fr</span><span>Sa</span><span>So</span></div><div class="entry-planner-grid" id="entryPlannerGrid"></div></div><div class="entry-selected-label">Ausgewählt</div><div class="entry-date-picker"><div class="entry-date-display"><span class="date-text" id="entryDateDisplay">–</span><span class="date-icon">▾</span></div><input id="fDate" class="entry-date-native" type="date" required></div><div class="entry-date-human" id="entryDateHuman"></div></div><div class="entry-section-label" id="entryTimeLabel">Voraussichtliche Arbeitszeit</div><div class="time-presets" id="timePresetBar"><button type="button" class="time-preset" data-time-preset="morning">Vormittag<small id="morningPresetText">–</small></button><button type="button" class="time-preset" data-time-preset="afternoon">Nachmittag<small id="afternoonPresetText">–</small></button><button type="button" class="time-preset" data-time-preset="fullday">Ganztags<small id="fullDayPresetText">–</small></button></div><div class="entry-time-grid"><div class="field entry-time-field"><label>Beginn</label><input id="fStart" type="time" step="300"></div><div class="field entry-time-field"><label>Ende</label><input id="fEnd" type="time" step="300"></div></div><div class="entry-wheel-hint" id="entryWheelHint">Profil wählen oder Beginn/Ende direkt antippen und individuell ändern.</div><div class="entry-plan-hint" id="entryPlanHint">Die Zeiten sind zunächst nur geplant. Am Einsatztag bestätigst du die tatsächlich geleistete Zeit.</div><div class="entry-break-row" id="entryBreakRow"><div class="field"><label>Pause (Minuten)</label><input id="fBreak" type="number" min="0" step="5" value="0" inputmode="numeric"></div></div><div class="entry-summary" id="entrySummary"><div><div class="entry-summary-label" id="entrySummaryLabel">Verrechenbar</div><div class="entry-summary-hours" id="calcHours">–</div><div class="help" id="calcExplain"></div></div><div class="entry-summary-gross" id="calcGross">–<small>Honorar</small></div></div><div class="entry-note field"><label>Bemerkung</label><input id="fNote" placeholder="optional"></div><details class="entry-advanced" id="entryAdvanced"><summary>Weitere Angaben</summary><div class="entry-advanced-body"><div class="formgrid"><div class="field"><label>Stundensatz (€)</label><input id="fRate" type="number" step="0.01" required></div><div class="field" id="manualHoursField"><label>Stunden direkt überschreiben</label><input id="fManual" type="number" min="0" step="0.25" placeholder="z. B. 7"></div></div><div class="help" style="margin-top:7px" id="manualHoursHelp">Direkte Stundenangabe überschreibt Beginn, Ende und Pause.</div></div></details></div><div class="entry-modal-actions"><button class="btn" value="cancel">Abbrechen</button><button class="btn primary" id="saveEntry" value="default">Einsatz planen</button></div></form></dialog>
+<dialog id="entryDialog"><form method="dialog" class="entry-modal" id="entryForm"><div class="entry-modal-head"><h3 id="entryModalTitle">Einsatz planen</h3><div class="help" id="entryModalSub">Datum und voraussichtliche Arbeitszeit festlegen.</div><button type="button" class="modal-close-x" id="entryCloseTop" aria-label="Schließen">×</button></div><div class="entry-content"><div class="entry-confirm-banner" id="entryConfirmBanner"></div><div class="entry-date-card"><div class="entry-date-top"><span class="entry-date-title">DATUM</span><span class="entry-today-badge" id="entryTodayBadge">Heute</span></div><div class="entry-planner-calendar" id="entryPlannerCalendar"><div class="entry-planner-head"><button type="button" class="entry-cal-nav" id="entryCalPrev" aria-label="Vorheriger Monat">‹</button><strong id="entryCalTitle">September 2026</strong><div class="entry-cal-actions"><button type="button" class="entry-cal-today" id="entryCalToday">Heute</button><button type="button" class="entry-cal-nav" id="entryCalNext" aria-label="Nächster Monat">›</button></div></div><div class="entry-planner-weekdays"><span>Mo</span><span>Di</span><span>Mi</span><span>Do</span><span>Fr</span><span>Sa</span><span>So</span></div><div class="entry-planner-grid" id="entryPlannerGrid"></div></div><div class="entry-selected-label">Ausgewählt</div><div class="entry-date-picker"><div class="entry-date-display"><span class="date-text" id="entryDateDisplay">–</span><span class="date-icon">▾</span></div><input id="fDate" class="entry-date-native" type="date" required></div><div class="entry-date-human" id="entryDateHuman"></div></div><div class="entry-section-label" id="entryTimeLabel">Voraussichtliche Arbeitszeit</div><div class="time-presets" id="timePresetBar"><button type="button" class="time-preset" data-time-preset="morning">Vormittag<small id="morningPresetText">–</small></button><button type="button" class="time-preset" data-time-preset="afternoon">Nachmittag<small id="afternoonPresetText">–</small></button><button type="button" class="time-preset" data-time-preset="fullday">Ganztags<small id="fullDayPresetText">–</small></button></div><div class="entry-time-grid"><div class="field entry-time-field"><label>Beginn</label><input id="fStart" type="time" step="300"></div><div class="field entry-time-field"><label>Ende</label><input id="fEnd" type="time" step="300"></div></div><div class="entry-wheel-hint" id="entryWheelHint">Profil wählen oder Beginn/Ende direkt antippen und individuell ändern.</div><div class="entry-plan-hint" id="entryPlanHint">Die Zeiten sind zunächst nur geplant. Am Einsatztag bestätigst du die tatsächlich geleistete Zeit.</div><label class="v781-vorab" id="entryVorabRow"><span>Schon abschließen</span><input type="checkbox" id="fVorab"></label><div class="entry-break-row" id="entryBreakRow"><div class="field"><label>Pause (Minuten)</label><input id="fBreak" type="number" min="0" step="5" value="0" inputmode="numeric"></div></div><div class="entry-summary" id="entrySummary"><div><div class="entry-summary-label" id="entrySummaryLabel">Verrechenbar</div><div class="entry-summary-hours" id="calcHours">–</div><div class="help" id="calcExplain"></div></div><div class="entry-summary-gross" id="calcGross">–<small>Honorar</small></div></div><div class="entry-note field"><label>Bemerkung</label><input id="fNote" placeholder="optional"></div><details class="entry-advanced" id="entryAdvanced"><summary>Weitere Angaben</summary><div class="entry-advanced-body"><div class="formgrid"><div class="field"><label>Stundensatz (€)</label><input id="fRate" type="number" step="0.01" required></div><div class="field" id="manualHoursField"><label>Stunden direkt überschreiben</label><input id="fManual" type="number" min="0" step="0.25" placeholder="z. B. 7"></div></div><div class="help" style="margin-top:7px" id="manualHoursHelp">Direkte Stundenangabe überschreibt Beginn, Ende und Pause.</div></div></details></div><div class="entry-modal-actions"><button class="btn" value="cancel">Abbrechen</button><button class="btn primary" id="saveEntry" value="default">Einsatz planen</button></div></form></dialog>
 <div id="v65CalendarToast" class="v65-calendar-toast">Kalender wird aktualisiert …</div>
 <dialog id="parkingDialog"><form method="dialog" class="modal parking-modal" id="parkingForm"><div class="modal-topbar"><h3 id="parkingModalTitle">Parkvorgang</h3><button type="button" class="modal-close-x" id="parkingCloseTop" aria-label="Schließen">×</button></div><div class="parking-content"><div class="parking-calendar" id="parkingCalendar"><div class="parking-cal-head"><button type="button" class="parking-cal-nav" id="parkingCalPrev" aria-label="Vorheriger Monat">‹</button><strong id="parkingCalTitle">–</strong><div style="display:flex;gap:5px"><button type="button" class="parking-cal-today" id="parkingCalToday">Heute</button><button type="button" class="parking-cal-nav" id="parkingCalNext" aria-label="Nächster Monat">›</button></div></div><div class="parking-cal-week"><span>Mo</span><span>Di</span><span>Mi</span><span>Do</span><span>Fr</span><span>Sa</span><span>So</span></div><div class="parking-cal-grid" id="parkingCalGrid"></div></div><div class="formgrid"><div class="field"><label>Datum</label><input id="pDate" type="date" required></div><div class="field"><label>Betrag (€)</label><input id="pAmount" type="number" min="0" step="0.01" inputmode="decimal" required></div><div class="field"><label>Anbieter</label><select id="pProvider"><option>HANDYPARKEN</option><option>EasyPark</option><option>Parkschein</option><option>Sonstiges</option></select></div><div class="field"><label>Einsatz zuordnen</label><select id="pEntryId"><option value="">keine Zuordnung</option></select></div><div class="field"><label>Start</label><input id="pStart" type="time"></div><div class="field"><label>Ende</label><input id="pEnd" type="time"></div><div class="field wide"><label>Standort</label><div class="location-row"><input id="pCity" placeholder="Adresse oder Ort manuell eingeben"><button type="button" class="location-detect" id="detectParkingLocation">Standort erkennen</button></div><div class="location-status" id="parkingLocationStatus">Optional: per GPS erkennen oder manuell eintragen.</div></div><div class="field"><label>Zone</label><input id="pZone"></div><div class="field"><label>VAT (€)</label><input id="pVat" type="number" min="0" step="0.01"></div><div class="field"><label>Dokumenttyp</label><select id="pDocumentType"><option value="receipt">Quittung / Beleg</option><option value="confirmation">Parkbestätigung</option><option value="manual">manueller Beleg</option></select></div><div class="field"><label>Berücksichtigung</label><select id="pExcluded"><option value="counted">Beruflich / berücksichtigen</option><option value="excluded">Privat / nicht berücksichtigen</option></select></div><div class="field wide"><label>Bemerkung</label><input id="pNote" placeholder="z. B. Korneuburg, 09:00–17:00"></div><div class="field wide"><label class="filelabel">Beleg fotografieren / auswählen<input id="pReceipt" type="file" accept="image/*,application/pdf"></label><div class="help" id="pReceiptInfo">Kein Beleg ausgewählt.</div></div></div></div><div class="modal-actions"><button class="btn" value="cancel">Abbrechen</button><button class="btn primary" id="saveParking" value="default">Speichern</button></div></form></dialog>
 <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@pdf-lib/fontkit@1.1.1/dist/fontkit.umd.min.js"></script>
-<script src="js/boot.js?v=780"></script>
-<script src="js/app.js?v=780"></script>
+<script src="js/boot.js?v=781"></script>
+<script src="js/app.js?v=781"></script>
 
-<link rel="stylesheet" href="css/v68.css?v=780" id="v68-style">
+<link rel="stylesheet" href="css/v68.css?v=781" id="v68-style">
 
 <dialog id="v68PlanDialog" class="v68-plan-dialog">
   <div class="v68-plan-shell">
@@ -223,42 +223,42 @@
         <div class="v68-presets" id="v68PresetBar"><button type="button" class="v68-preset" data-v68-preset="morning">Vormittag<small id="v68MorningText">–</small></button><button type="button" class="v68-preset" data-v68-preset="afternoon">Nachmittag<small id="v68AfternoonText">–</small></button><button type="button" class="v68-preset" data-v68-preset="fullday">Ganztags<small id="v68FullDayText">–</small></button></div>
         <div id="v610DayTimes" class="v610-day-times"><div class="v610-empty">Wähle oben zuerst einen oder mehrere Tage.</div></div>
         <input id="v68Note" type="hidden" value="">
-        <div class="v68-auto-note"><b>Automatisch:</b><span>Stundensatz, Status „geplant“ und deine Standarddaten werden übernommen. Bereits eingetragene Tage sind grau markiert und werden nicht doppelt angelegt.</span></div>
+        <label class="v781-vorab"><span>Direkt als erledigt abschließen</span><input type="checkbox" id="v781Vorab"></label><div class="v68-auto-note"><b>Automatisch:</b><span>Stundensatz, Status „geplant“ und deine Standarddaten werden übernommen. Bereits eingetragene Tage sind grau markiert und werden nicht doppelt angelegt.</span></div>
       </div>
     </div>
     <div class="v68-plan-actions"><button class="btn" type="button" id="v68PlanCancel">Abbrechen</button><button class="btn primary" type="button" id="v68PlanSave">Einsätze eintragen</button></div>
   </div>
 </dialog>
 
-<script src="js/v68.js?v=780" id="v68-script"></script>
+<script src="js/v68.js?v=781" id="v68-script"></script>
 
 
-<script src="js/v69.js?v=780" id="v69-script"></script>
+<script src="js/v69.js?v=781" id="v69-script"></script>
 
 
-<script src="js/v6103-parking-fix.js?v=780" id="v6103-parking-fix"></script>
+<script src="js/v6103-parking-fix.js?v=781" id="v6103-parking-fix"></script>
 
 
-<link rel="stylesheet" href="css/v611.css?v=780" id="v611-style">
-<link rel="stylesheet" href="css/v780-ios.css?v=780" id="v780-style">
-<script src="js/v611.js?v=780" id="v611-script"></script>
-<script src="js/v6102-calendar-batch-fix.js?v=780" id="v6102-calendar-batch-fix"></script>
+<link rel="stylesheet" href="css/v611.css?v=781" id="v611-style">
+<link rel="stylesheet" href="css/v780-ios.css?v=781" id="v780-style">
+<script src="js/v611.js?v=781" id="v611-script"></script>
+<script src="js/v6102-calendar-batch-fix.js?v=781" id="v6102-calendar-batch-fix"></script>
 
 <!-- v6113-hotfix.js ist seit V6.12 fest eingebaut (Marker: verhindert erneutes Einschleusen durch alte Service Worker) -->
-<script src="js/v612-recipients.js?v=780" id="v612-recipients"></script>
-<script src="js/v612-sync-core.js?v=780" id="v612-sync-core"></script>
-<script src="js/v614-tax.js?v=780" id="v614-tax"></script>
-<script src="js/v615-ui.js?v=780" id="v615-ui"></script>
-<script src="js/v616-auto.js?v=780" id="v616-auto"></script>
-<script src="js/v617-send.js?v=780" id="v617-send"></script>
+<script src="js/v612-recipients.js?v=781" id="v612-recipients"></script>
+<script src="js/v612-sync-core.js?v=781" id="v612-sync-core"></script>
+<script src="js/v614-tax.js?v=781" id="v614-tax"></script>
+<script src="js/v615-ui.js?v=781" id="v615-ui"></script>
+<script src="js/v616-auto.js?v=781" id="v616-auto"></script>
+<script src="js/v617-send.js?v=781" id="v617-send"></script>
 
-<script src="js/v619-reserve.js?v=780" id="v619-reserve"></script>
-<script src="js/v710-ki-erinnerung.js?v=780" id="v710-ki-erinnerung"></script>
-<script src="js/v720-wacht.js?v=780" id="v720-wacht"></script>
-<script src="js/v730-dienstplan.js?v=780" id="v730-dienstplan"></script>
-<script src="js/v740-kalender.js?v=780" id="v740-kalender"></script>
-<script src="js/v750-home.js?v=780" id="v750-home"></script>
-<script src="js/v770-bereiche.js?v=780" id="v770-bereiche"></script>
-<script src="js/main.js?v=780"></script>
+<script src="js/v619-reserve.js?v=781" id="v619-reserve"></script>
+<script src="js/v710-ki-erinnerung.js?v=781" id="v710-ki-erinnerung"></script>
+<script src="js/v720-wacht.js?v=781" id="v720-wacht"></script>
+<script src="js/v730-dienstplan.js?v=781" id="v730-dienstplan"></script>
+<script src="js/v740-kalender.js?v=781" id="v740-kalender"></script>
+<script src="js/v750-home.js?v=781" id="v750-home"></script>
+<script src="js/v770-bereiche.js?v=781" id="v770-bereiche"></script>
+<script src="js/main.js?v=781"></script>
 
 </body></html>

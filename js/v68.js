@@ -291,6 +291,7 @@
     qpSummary();
   }
   function openQuickPlanner(preferredDate = null) {
+    v781Vorab.checked = false;
     qpSelected = new Set();
     qpTimes = new Map();
     qpNotes = new Map();
@@ -372,6 +373,13 @@
           source: 'App',
           updatedAt: nowISO(),
         };
+      if (v781Vorab.checked) {
+        obj.start = t.start;
+        obj.end = t.end;
+        obj.planningOnly = false;
+        obj.confirmedAt = nowISO();
+        obj.vorabClosed = true;
+      }
       state.entries.push(obj);
       created.push(obj);
     }

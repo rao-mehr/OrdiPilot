@@ -647,7 +647,7 @@ function setEntryPlannerCursor(v) {
   entryPlannerCursor = new Date(y, m - 1, 1);
 }
 function renderEntryPlannerCalendar() {
-  if (!window.entryPlannerGrid || entryDialogMode !== 'plan') return;
+  if (!window.entryPlannerGrid || (entryDialogMode !== 'plan' && entryDialogMode !== 'vorab')) return;
   const y = entryPlannerCursor.getFullYear(),
     m = entryPlannerCursor.getMonth();
   entryCalTitle.textContent = `${MONTHS[m]} ${y}`;
@@ -743,6 +743,7 @@ saveEntry.addEventListener('click', ev => {
   }
   const old = editingId ? state.entries.find(x => x.id === editingId) : null,
     isPlan = entryDialogMode === 'plan',
+    isVorab = entryDialogMode === 'vorab',
     check = validateEntryFormV63(isPlan);
   if (!check.ok) {
     alert(check.message);
@@ -792,8 +793,8 @@ saveEntry.addEventListener('click', ev => {
       ...(old || {}),
       id: editingId || uuid(),
       date: fDate.value,
-      plannedStart: old?.plannedStart || old?.start || '',
-      plannedEnd: old?.plannedEnd || old?.end || '',
+      plannedStart: old?.plannedStart || old?.start || (isVorab ? fStart.value : ''),
+      plannedEnd: old?.plannedEnd || old?.end || (isVorab ? fEnd.value : ''),
       start: fStart.value,
       end: fEnd.value,
       breakMinutes: Number(fBreak.value || 0),
@@ -802,6 +803,7 @@ saveEntry.addEventListener('click', ev => {
       note: fNote.value.trim(),
       planningOnly: false,
       confirmedAt: old?.confirmedAt || nowISO(),
+      ...(isVorab ? { vorabClosed: true } : {}),
       source: old?.source || 'App',
       updatedAt: nowISO(),
     };
@@ -813,7 +815,7 @@ saveEntry.addEventListener('click', ev => {
   saveState();
   entryDialog.close();
   refreshAll();
-  if (isPlan && state.settings.calendarAutoSync !== false) runIOSCalendarShortcut(obj, 'upsert', false);
+  if ((isPlan || isVorab) && state.settings.calendarAutoSync !== false) runIOSCalendarShortcut(obj, 'upsert', false);
 });
 function deleteEntry(id) {
   const e = state.entries.find(x => x.id === id);
@@ -2021,6 +2023,8 @@ function openEntry(id = null, mode = null, preferredDate = null) {
   manualHoursHelp.style.display = isPlan ? 'none' : 'block';
   entrySummary.classList.toggle('plan', isPlan);
   entrySummaryLabel.textContent = isPlan ? 'Geplant' : 'Verrechenbar';
+  entryVorabRow.style.display = isPlan ? 'flex' : 'none';
+  fVorab.checked = false;
   entryConfirmBanner.classList.toggle('show', !isPlan && !!existing?.planningOnly);
   entryConfirmBanner.textContent =
     !isPlan && existing?.planningOnly
@@ -2037,6 +2041,17 @@ function openEntry(id = null, mode = null, preferredDate = null) {
   updateCalc();
   entryDialog.showModal();
 }
+function applyVorab(on) {
+  entryDialogMode = on ? 'vorab' : 'plan';
+  entryBreakRow.style.display = on ? 'grid' : 'none';
+  entryPlanHint.style.display = on ? 'none' : 'block';
+  entrySummary.classList.toggle('plan', !on);
+  entrySummaryLabel.textContent = on ? 'Verrechenbar' : 'Geplant';
+  entryTimeLabel.textContent = on ? 'Arbeitszeit' : 'Voraussichtliche Arbeitszeit';
+  saveEntry.textContent = on ? 'Einsatz abschließen' : 'Einsatz planen';
+  updateCalc();
+}
+fVorab.addEventListener('change', () => applyVorab(fVorab.checked));
 function statusBadge(e) {
   const locked = monthLockedV63(e.date.slice(0, 7)),
     st = entryStatus(e),
