@@ -12,6 +12,7 @@
     ['invoice', 'Monat'],
     ['entries', 'Einsätze'],
     ['parking', 'Parken'],
+    ['year', 'Jahr'],
   ];
   const stored = key => {
     try {
@@ -46,6 +47,39 @@
     document
       .querySelectorAll('.v770-seg button')
       .forEach(b => b.classList.toggle('active', b.dataset.v770View === name));
+  }
+
+  /* ---- Jahr: Jahreszahlen und Auswertung wandern von Heute in die Abrechnung ---- */
+  function buildYear() {
+    const panel = $('panel-year');
+    if (!panel || panel.dataset.ready) return;
+    const strip = document.querySelector('#panel-dashboard .v6-section'),
+      more = document.querySelector('#panel-dashboard details.v6-more');
+    if (!strip || !more) return;
+    panel.dataset.ready = '1';
+    more.open = true;
+    const sum = more.querySelector('summary');
+    if (sum) sum.textContent = 'Auswertung';
+    panel.append(strip, more);
+  }
+  /* ---- Heute: eine Zeile für den laufenden Monat statt Kennzahlen-Block ---- */
+  function monthRow() {
+    const host = $('panel-calendar'),
+      anchor = $('v750Import');
+    if (!host || !anchor) return;
+    let row = $('v782MonthRow');
+    if (!row) {
+      row = document.createElement('button');
+      row.type = 'button';
+      row.id = 'v782MonthRow';
+      row.className = 'v782-month no-print';
+      row.onclick = () => switchTab('invoice');
+      anchor.parentNode.insertBefore(row, anchor);
+    }
+    const title = $('v6MonthTitle')?.textContent || '',
+      gross = $('v6MonthGross')?.textContent || '',
+      status = $('v63MonthStatus')?.textContent || '';
+    row.innerHTML = `<span><strong>${esc(title)}</strong><small>${esc(status)}</small></span><span class="v782-amount">${esc(gross)}</span><em aria-hidden="true">›</em>`;
   }
 
   /* ---- Heute: was ist zu tun? ---- */
@@ -246,6 +280,8 @@
     timer = setTimeout(() => {
       try {
         renderToday();
+        buildYear();
+        monthRow();
         buildConnections();
       } catch (e) {
         console.error('v770', e);
@@ -271,6 +307,11 @@
         try {
           segmentBars();
           markNavigation(name);
+          if (name === 'year') {
+            buildYear();
+            renderOverviewV6();
+            setTimeout(renderCharts, 30);
+          }
         } catch (e) {
           console.error('v770 Navigation', e);
         }
@@ -284,7 +325,7 @@
     const st = document.createElement('style');
     st.id = 'v770-style';
     st.textContent = `.tabs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))}
-.v770-seg{margin:0 0 12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.v770-seg{margin:0 0 12px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .v770-seg button{min-width:0;padding-left:2px;padding-right:2px;min-height:44px}
 .v770-box{margin:0 0 12px;padding:4px 14px;border-radius:18px;background:var(--card,#fff);border:1px solid rgba(0,0,0,.06)}
 .v770-head{padding:10px 0 2px;font-size:13px;font-weight:700;color:#55555a}
@@ -302,7 +343,7 @@
 .v770-hint{width:100%;min-height:44px;margin-top:8px;border:0;background:none;color:#0a5cc2;font-weight:700}
 .v770-tech{margin-top:10px}
 #v61NextShift.is-empty,#v61NextShift.state-overdue{display:none}
-.v770-overview{margin-top:16px}`;
+.v770-overview{margin-top:0}`;
     document.head.appendChild(st);
   }
 

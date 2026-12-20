@@ -701,7 +701,7 @@ def main():
         page.keyboard.press("Escape")
         page.click(".tab[data-tab=invoice]")
         page.evaluate("()=>switchTab('calendar')")
-        check("Übersicht ist Teil von Heute (kein eigener Reiter)", page.is_visible("#panel-calendar #v67CloseCard") and page.is_visible("#panel-calendar .v6-hero") and page.locator('[data-v770-view="dashboard"]').count() == 0)
+        check("Heute zeigt den Monat als eine Zeile (Kennzahlen liegen unter Abrechnung → Jahr)", page.is_visible("#panel-calendar #v782MonthRow") and not page.is_visible("#panel-calendar .v6-hero") and page.locator('[data-v770-view="dashboard"]').count() == 0 and page.locator("#panel-year .v6-section").count() == 1)
         page.evaluate("()=>switchTab('invoice')")
         for view in ["entries", "parking", "invoice"]:
             page.click(f".panel.active [data-v770-view={view}]")
