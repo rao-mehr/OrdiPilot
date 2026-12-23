@@ -84,13 +84,6 @@
         input.blur();
       }
     });
-    host.querySelectorAll('[data-v788-round]').forEach(b =>
-      b.addEventListener('click', () => {
-        const step = Number(b.dataset.v788Round),
-          calc = window.invoiceCalcTotalV788(currentInvoiceEntries());
-        setOverride(toCents(Math.round(calc / step) * step));
-      })
-    );
     document.getElementById('v788Reset').addEventListener('click', () => setOverride(null));
   });
 
