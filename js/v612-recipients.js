@@ -1,7 +1,7 @@
 /* OrdiPilot V6.12 · Empfängerspezifische Honorarnoten-Texte (vormals v6113-hotfix.js, jetzt fest eingebaut). */
 (function () {
   'use strict';
-  const VERSION = '7.8.7';
+  const VERSION = '7.8.8';
   const DEFAULT_ROLE = 'Ordinationsinhaberin';
   const DEFAULT_SERVICE = 'Ärztliche Vertretungstätigkeit';
 
@@ -221,7 +221,7 @@
       m = invMonth.value || '01',
       es = currentInvoiceEntries(),
       s = state.settings,
-      total = es.reduce((a, e) => a + gross(e), 0),
+      total = invoiceFinalTotalV788(es, invoiceRecord()),
       hrs = es.reduce((a, e) => a + entryHours(e), 0);
     invoiceWarning.style.display =
       !s.issuerQualification || !s.issuerAddress || !s.recipientAddress || !s.iban ? 'block' : 'none';
@@ -241,7 +241,7 @@
       y = invYear.value,
       m = invMonth.value,
       num = invNumber.value || defaultInvoiceNumber(y, m),
-      total = es.reduce((a, e) => a + gross(e), 0),
+      total = invoiceFinalTotalV788(es, invoiceRecord()),
       hrs = es.reduce((a, e) => a + entryHours(e), 0),
       recipientLines = (s.recipientAddress || '').split('\n').filter(Boolean),
       issuerLines = (s.issuerAddress || '').split('\n').filter(Boolean);
@@ -394,6 +394,9 @@
       version: 2,
       entries,
       totalCents: entries.reduce((sum, e) => sum + (e.grossCents || 0), 0),
+      ...(invoiceOverrideCentsV788(invoiceRecord()) !== null
+        ? { totalOverrideCents: invoiceOverrideCentsV788(invoiceRecord()) }
+        : {}),
       hoursHundredths: Math.round(es.reduce((sum, e) => sum + (entryHours(e) || 0), 0) * 100),
       invoiceSettings,
     };

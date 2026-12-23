@@ -879,3 +879,83 @@ html body .panel > * {
 html body #panel-invoice {
   overflow-wrap: anywhere;
 }
+
+/* V7.8.8 – Endbetrag anpassen */
+html body .v788-adjust {
+  margin: 4px 0 12px;
+}
+html body .v788-toggle {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 6px 0;
+  font: inherit;
+  font-size: 15px;
+  color: #007aff;
+  cursor: pointer;
+}
+html body .v788-toggle.on {
+  font-weight: 600;
+}
+html body .v788-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  margin-top: 6px;
+}
+html body .v788-panel[hidden] {
+  display: none;
+}
+html body .v788-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f2f2f7;
+  border-radius: 12px;
+  padding: 0 14px;
+}
+html body .v788-field input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: none;
+  font-size: 22px;
+  font-weight: 700;
+  padding: 12px 0;
+  text-align: right;
+  outline: none;
+}
+html body .v788-field span {
+  font-size: 22px;
+  font-weight: 700;
+}
+html body .v788-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #6c6c70;
+}
+html body .v788-chips button {
+  appearance: none;
+  border: 0;
+  background: #f2f2f7;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font: inherit;
+  font-size: 15px;
+  color: #007aff;
+}
+html body .v788-chips button[hidden] {
+  display: none;
+}
+html body .v788-hint {
+  font-size: 13px;
+  color: #6c6c70;
+  margin-top: 6px;
+}
+html body .v788-hint:empty,
+html body .v788-adjust[hidden] {
+  display: none;
+}
