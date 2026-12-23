@@ -84,7 +84,7 @@
           .filter(p => p.key === a.key)
           .sort((x, y) => String(x.paidAt || x.paidYear).localeCompare(String(y.paidAt || y.paidYear)));
         const paid = r2(pays.reduce((t, p) => t + (Number(p.amount) || 0), 0)),
-          gross = r2(a.gross),
+          gross = r2(inv && Number(inv.totalOverrideCents) > 0 ? inv.totalOverrideCents / 100 : a.gross),
           open = r2(Math.max(0, gross - paid));
         const rec = recById(a.recipientId);
         return {

@@ -635,6 +635,26 @@ def main():
         check("Keine JavaScript-Fehler (KI/Erinnerungen)", not errors, "; ".join(errors)[:300])
         ctx.close()
 
+        print("14b) Endbetrag der Honorarnote anpassen (runden)")
+        first = datetime.date.today().replace(day=1)
+        eb = json.loads(json.dumps(cloud))
+        eb["entries"] = [{"id": f"eb{i}", "date": (first + datetime.timedelta(days=i)).isoformat(), "start": "08:00", "end": "16:17", "breakMinutes": 0, "manualHours": None, "rate": 173.33, "confirmedAt": "2026-12-01T10:00:00Z", "updatedAt": "2026-12-01T10:00:00Z"} for i in range(5)]
+        eb["invoices"] = []
+        ctx, page, errors = new_page(browser, base, FakeDropbox(), eb)
+        page.evaluate("()=>{switchTab('invoice');invYear.value=String(%d);invMonth.value=String(%d);renderInvoice()}" % (first.year, first.month))
+        calc_txt = page.inner_text("#invoiceTotalValue")
+        check("Endbetrag anpassen ist sichtbar", page.is_visible("#v788Adjust"))
+        page.click("#v788Toggle"); page.click('[data-v788-round="10"]')
+        check("Runden auf 10 € ändert den Endbetrag", page.inner_text("#invoiceTotalValue") != calc_txt and page.inner_text("#invoiceTotalValue").replace(".", "").endswith("0,00 €"), page.inner_text("#invoiceTotalValue"))
+        page.fill("#v788Input", "1.500,5"); page.press("#v788Input", "Enter")
+        check("Freier Betrag wird übernommen", page.inner_text("#invoiceTotalValue").replace(".", "") == "1500,50 €", page.inner_text("#invoiceTotalValue"))
+        check("Betrag steht in der Vorschau der Honorarnote", "1500,50" in (page.text_content("#invoicePreview") or "").replace(".", ""))
+        check("Betrag ist im Rechnungsdatensatz gespeichert (Sync)", page.evaluate("()=>state.invoices.some(r=>r.totalOverrideCents===150050)"))
+        page.click("#v788Reset")
+        check("Zurücksetzen stellt die berechnete Summe wieder her", page.inner_text("#invoiceTotalValue") == calc_txt and page.evaluate("()=>state.invoices.every(r=>!r.totalOverrideCents)"))
+        check("Keine Seitenfehler beim Anpassen", not errors, str(errors))
+        ctx.close()
+
         print("15) Automatik-Status, Zahlungseingänge aus Kontoumsätzen")
         nowz = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         dbx = FakeDropbox(); dbx.put(DATA, json.dumps(cloud).encode())

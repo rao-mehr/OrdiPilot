@@ -408,9 +408,9 @@
     host.innerHTML = recipients()
       .map(r => {
         const es = invoiceEntriesForRecipient(r.id),
-          sum = es.reduce((a, e) => a + (gross(e) || 0), 0),
-          hrs = es.reduce((a, e) => a + (entryHours(e) || 0), 0),
           rec = invoiceRecord(invYear.value, invMonth.value, r.id),
+          sum = invoiceFinalTotalV788(es, rec),
+          hrs = es.reduce((a, e) => a + (entryHours(e) || 0), 0),
           stateLabel = rec?.signedAt
             ? 'signiert'
             : rec?.createdAt
@@ -912,7 +912,7 @@
       help.textContent =
         'Einsätze nach Monaten klar gegliedert – Status, Zeit, Honorar, Parken und Bemerkung auf einen Blick.';
     document.querySelectorAll('.footer-note').forEach(el => {
-      if (/Version/i.test(el.textContent)) el.textContent = 'Version 7.8.7';
+      if (/Version/i.test(el.textContent)) el.textContent = 'Version 7.8.8';
     });
     applyRecipientToLegacy(state.settings.activeRecipientId, false);
     if (window.setRecipientName) {

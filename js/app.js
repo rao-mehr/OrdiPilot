@@ -2411,7 +2411,7 @@ function renderInvoiceWorkflow() {
   const rec = invoiceRecord(),
     es = currentInvoiceEntries(),
     hrs = es.reduce((a, e) => a + (entryHours(e) || 0), 0),
-    total = es.reduce((a, e) => a + (gross(e) || 0), 0),
+    total = invoiceFinalTotalV788(es, rec),
     read = monthReadinessV63(invYear.value, invMonth.value);
   invoiceTotalValue.textContent = modelMoney(total);
   invoiceTotalMeta.textContent = `${modelHours(hrs)} Stunden · ${es.length} ${es.length === 1 ? 'Einsatz' : 'Einsätze'}`;

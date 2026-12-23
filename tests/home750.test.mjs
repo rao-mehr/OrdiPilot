@@ -12,5 +12,5 @@ test('V7.5.0: Kalender ist erster Tab und Startseite, Import liegt darunter, Dat
   assert.deepEqual([...html.matchAll(/class="tab[^"]*" data-tab="(\w+)"/g)].map(m => m[1]), ['calendar', 'invoice', 'settings']);
   assert.doesNotMatch(html, /<section class="panel active" id="panel-dashboard">/);
   assert.match(read('service-worker.js'), /js\/v750-home\.js/);
-  assert.match(html, /js\/v750-home\.js\?v=787/);
+  assert.match(html, /js\/v750-home\.js\?v=788/);
 });
